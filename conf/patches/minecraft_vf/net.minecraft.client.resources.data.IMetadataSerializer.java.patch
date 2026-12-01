@@ -1,0 +1,12 @@
+diff -r -U 3 minecraft\net\minecraft\client\resources\data\IMetadataSerializer.java minecraft_patched\net\minecraft\client\resources\data\IMetadataSerializer.java
+--- minecraft\net\minecraft\client\resources\data\IMetadataSerializer.java
++++ minecraft_patched\net\minecraft\client\resources\data\IMetadataSerializer.java
+@@ -38,7 +38,7 @@
+          if (registration == null) {
+             throw new IllegalArgumentException("Don't know how to handle metadata section '" + p_110503_1_ + "'");
+          } else {
+-            return this.func_110505_a().fromJson(p_110503_2_.getAsJsonObject(p_110503_1_), registration.field_110500_b);
++            return (T)this.func_110505_a().fromJson(p_110503_2_.getAsJsonObject(p_110503_1_), registration.field_110500_b);
+          }
+       }
+    }

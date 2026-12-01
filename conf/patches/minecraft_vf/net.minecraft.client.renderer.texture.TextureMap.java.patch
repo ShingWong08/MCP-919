@@ -1,0 +1,12 @@
+diff -r -U 3 minecraft\net\minecraft\client\renderer\texture\TextureMap.java minecraft_patched\net\minecraft\client\renderer\texture\TextureMap.java
+--- minecraft\net\minecraft\client\renderer\texture\TextureMap.java
++++ minecraft_patched\net\minecraft\client\renderer\texture\TextureMap.java
+@@ -49,7 +49,7 @@
+       this.field_94249_f.func_110969_c(16);
+       int[][] aint1 = new int[this.field_147636_j + 1][];
+       aint1[0] = aint;
+-      this.field_94249_f.func_110968_a(Lists.newArrayList(aint1));
++      this.field_94249_f.func_110968_a(Lists.newArrayList(new int[][][]{aint1}));
+    }
+ 
+    @Override
