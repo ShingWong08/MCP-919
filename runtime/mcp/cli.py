@@ -95,7 +95,7 @@ def parseArguments() -> argparse.Namespace:
                          "delete everything MCP made, including src", withSides = False)
     addFlag(command, "-f", "--force", "force", "do not ask first")
     addFlag(command, "-d", "--distclean", "distClean",
-            "also delete lib, worlds and the Minecraft copy in jars")
+            "delete everything not in git: also all of jars, lib, modsrc and caches")
 
     addCommand(commands, "getchangedsrc", getchangedsrc.getChangedSources,
                "copy the changed sources into modsrc")

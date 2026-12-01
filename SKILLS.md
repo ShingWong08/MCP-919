@@ -48,7 +48,7 @@ server jar 放在 `jars/minecraft_server.1.8.9.jar` 或 `jars/minecraft_server.j
 | `updatemd5` | 重新編譯，並把目前所有 class 當作新的「未修改」基準 | `-f` 不詢問 |
 | `updatenames` | 改了 `conf/*.csv` 之後，重新套用名稱和 javadoc | `-f` 不詢問 |
 | `reformat` | 重新整理和排版 `src` | |
-| `cleanup` | 刪除 MCP 產生的資料夾，包括 `src` | `-f` 不詢問<br>`-d` 連 `lib`、世界存檔和 `jars` 內的 Minecraft 副本也刪 |
+| `cleanup` | 刪除 MCP 產生的資料夾（`temp`、`src`、`bin`、`reobf`、`logs`、遊戲寫入 `jars` 的 `stats` 等），保留 `jars` 內的 Minecraft 副本，之後 `decompile` 不用再加 `-w` | `-f` 不詢問<br>`-d` 還原到剛 clone 的狀態：連整個 `jars`（Minecraft 副本、server jar、世界存檔）、`lib`、`modsrc` 和 `__pycache__` 都刪，只剩 git 內的檔案 |
 
 除 `startclient`、`startserver`、`cleanup` 外，所有指令都可加 `--client` 或 `--server`，只處理一邊。
 
@@ -231,10 +231,11 @@ patch 是針對「Vineflower 輸出經 `vineflowerfix` 處理後」的文字製�
 - `decompile`：所有 patch 都打得進，client 和 server 都編譯成功。
 - `recompile`、`reobfuscate`：修改 `CrashReport` 後，正確輸出 `b.class` 和它的 inner class，Java 8 格式。
 - `cleanup -f`：保留 `jars/` 內的 Minecraft 副本。
+- `cleanup -f -d`：只剩 git 內的檔案（用測試資料夾驗證，包括 `__pycache__`）；不答 Yes 時甚麼都不刪。
 - Vineflower 版與 Fernflower 版的 class 結構比對（見第 9 節）。
 
 **只用測試資料驗證過**
-- `getchangedsrc`、`updatemd5`、`updatenames`、`reformat`、`cleanup -d`、各種錯誤情況（不答 Yes、沒有 JDK 25、`-w` 路徑錯誤等）。
+- `getchangedsrc`、`updatemd5`、`updatenames`、`reformat`、各種錯誤情況（不答 Yes、沒有 JDK 25、`-w` 路徑錯誤等）。
 - `startclient`、`startserver` 的啟動流程（用了假的 LWJGL）。
 
 **未驗證**
@@ -250,7 +251,7 @@ patch 是針對「Vineflower 輸出經 `vineflowerfix` 處理後」的文字製�
 - **`lvt_` 變數名**：Vineflower 留下 17 個 `lvt_5_1_` 之類的變數名，不影響編譯。
 - **`reobfuscate` 前要 `recompile`**：它只看 `bin`。
 - **重新反編譯前要 `cleanup`**：已反編譯的一邊會被跳過。
-- **世界存檔**：在 `jars/saves`；`cleanup -d` 會刪除。
+- **世界存檔**：在 `jars/saves`；`cleanup -d` 會連同整個 `jars` 刪除，包括你自己放入的 server jar。
 - **Minecraft 檔案不可公開**：見第 6 節。
 
 ---
