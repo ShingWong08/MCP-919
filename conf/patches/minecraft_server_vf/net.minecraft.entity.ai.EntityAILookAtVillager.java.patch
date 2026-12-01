@@ -1,0 +1,12 @@
+diff -r -U 3 minecraft_server\net\minecraft\entity\ai\EntityAILookAtVillager.java minecraft_server_patched\net\minecraft\entity\ai\EntityAILookAtVillager.java
+--- minecraft_server\net\minecraft\entity\ai\EntityAILookAtVillager.java
++++ minecraft_server_patched\net\minecraft\entity\ai\EntityAILookAtVillager.java
+@@ -23,7 +23,7 @@
+          return false;
+       }
+ 
+-      this.field_75395_b = this.field_75397_a
++      this.field_75395_b = (EntityVillager)this.field_75397_a
+          .field_70170_p
+          .func_72857_a(EntityVillager.class, this.field_75397_a.func_174813_aQ().func_72314_b(6.0, 2.0, 6.0), this.field_75397_a);
+       return this.field_75395_b != null;

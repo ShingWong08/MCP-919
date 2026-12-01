@@ -1,0 +1,14 @@
+diff -r -U 3 minecraft_server\net\minecraft\world\gen\ChunkProviderGenerate.java minecraft_server_patched\net\minecraft\world\gen\ChunkProviderGenerate.java
+--- minecraft_server\net\minecraft\world\gen\ChunkProviderGenerate.java
++++ minecraft_server_patched\net\minecraft\world\gen\ChunkProviderGenerate.java
+@@ -233,8 +233,8 @@
+          );
+       this.field_147428_e = this.field_147431_j.func_76304_a(this.field_147428_e, p_147423_1_, p_147423_2_, p_147423_3_, 5, 33, 5, f, f1, f);
+       this.field_147425_f = this.field_147432_k.func_76304_a(this.field_147425_f, p_147423_1_, p_147423_2_, p_147423_3_, 5, 33, 5, f, f1, f);
+-      int flag1 = false;
+-      int flag = false;
++      int flag1 = 0;
++      int flag = 0;
+       int i = 0;
+       int j = 0;
+ 
