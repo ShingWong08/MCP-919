@@ -9,11 +9,11 @@ import time
 import zipfile
 from functools import partial
 
-from mcp import md5s, srg
+from mcp import accessors, md5s, srg
 from mcp.files import removeTree
 from mcp.settings import JOINED_SRG, TEMP_DIR
 from mcp.sides import Side, forEachSide, selectedSides
-from mcp.tools import jdk, mcinjector, specialsource
+from mcp.tools import jdk, specialsource
 
 log = logging.getLogger(__name__)
 
@@ -75,8 +75,8 @@ def reobfuscateSide(
     md5s.writeMD5s(side.binDir, side.reobfMD5File)
     log.info("> [%s] Packing jar", side.name)
     packRecompiled(side)
-    log.info("> [%s] Generating class markers", side.name)
-    mcinjector.logRecompiledAccessors(side)
+    log.info("> [%s] Listing access$ methods", side.name)
+    accessors.writeAccessors(side.recompJar, side.reobfAccessors)
     log.info("> [%s] Creating reobf mapping", side.name)
     srg.writeReobfSrg(side)
     if srgNames:

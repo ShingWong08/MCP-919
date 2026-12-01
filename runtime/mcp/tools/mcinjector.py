@@ -1,6 +1,7 @@
 """
-MCInjector: adds the exceptions, parameter names and local variable tables of joined.exc,
-and logs the synthetic access$ methods of a jar.
+MCInjector 3.8: adds the exceptions of conf/exceptions.txt to the methods of a jar, names
+their parameters after their srg number (p_12345_1_, constructors p_i12345_1_ from
+conf/constructors.txt) and applies the access changes of conf/access.txt.
 """
 
 from mcp.settings import CONF_DIR, TOOLS_DIR
@@ -8,13 +9,15 @@ from mcp.sides import Side
 from mcp.tools.process import runJar
 
 MCINJECTOR = TOOLS_DIR / "mcinjector.jar"
-JOINED_EXC = CONF_DIR / "joined.exc"
+# MCP 9.19's joined.exc, split into the three files MCInjector 3.8 reads.
+EXCEPTIONS = CONF_DIR / "exceptions.txt"
+CONSTRUCTORS = CONF_DIR / "constructors.txt"
+ACCESS = CONF_DIR / "access.txt"
 
 
 def injectExceptions(side: Side) -> None:
     """
-    Turn srgJar into excJar. MCInjector's log becomes the excMeta file that reobfuscation
-    compares against.
+    Turn srgJar into excJar.
 
     Parameters:
         Mandatory:
@@ -22,19 +25,5 @@ def injectExceptions(side: Side) -> None:
     """
 
     runJar("MCInjector", MCINJECTOR,
-           ["--jarIn", side.srgJar, "--jarOut", side.excJar, "--mapIn", JOINED_EXC,
-            "--log", side.excMeta, "--applyMarkers", "--generateParams", "--lvt=LVT"])
-
-
-def logRecompiledAccessors(side: Side) -> None:
-    """
-    Log the access$ methods of the recompiled jar, without changing it.
-
-    Parameters:
-        Mandatory:
-            - side (Side): A side with its recompJar packed.
-    """
-
-    runJar("MCInjector", MCINJECTOR,
-           ["--jarIn", side.recompJar, "--mapIn", JOINED_EXC, "--log", side.reobfExcLog,
-            "--applyMarkers", "--lvt=LVT"])
+           ["--in", side.srgJar, "--out", side.excJar, "--lvt=LVT", "--exc", EXCEPTIONS,
+            "--ctr", CONSTRUCTORS, "--acc", ACCESS])

@@ -10,7 +10,7 @@ from concurrent.futures import Executor
 from functools import partial
 from pathlib import Path
 
-from mcp import md5s
+from mcp import accessors, md5s
 from mcp.commands.recompile import updateMD5Side
 from mcp.commands.reformat import reformatFixes
 from mcp.commands.updatenames import renameSide
@@ -95,6 +95,7 @@ def decompileSide(
     specialsource.remapToSrg(side, keepLvt = keepLvt, keepGenerics = keepGenerics)
     log.info("> [%s] Applying MCInjector", side.name)
     mcinjector.injectExceptions(side)
+    accessors.writeAccessors(side.srgJar, side.accessors)
     log.info("> [%s] Decompiling", side.name)
     decompiledDir = vineflower.decompileJar(side, libraries)
     log.info("> [%s] Writing and fixing sources", side.name)

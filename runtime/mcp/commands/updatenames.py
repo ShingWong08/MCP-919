@@ -63,7 +63,7 @@ def renameSide(
         log.info("> [%s] Renaming sources", side.name)
         passes.fixSources(pool, side.srcDir, (rename,))
 
-    for eachFile in (side.classSrg, side.excMeta):
+    for eachFile in (side.classSrg, side.accessors):
         if eachFile.is_file():
             passes.fixFiles([str(eachFile)], (rename,))
         else:

@@ -45,10 +45,10 @@ class Side:
         - srgJar (Path): The vanilla jar with srg names, from SpecialSource.
         - excJar (Path): srgJar with exceptions and parameter names, from MCInjector.
         - classSrg (Path): joined.srg with the CSV names applied; the base of the reobf map.
-        - excMeta (Path): MCInjector's decompile log, renamed like the sources.
+        - accessors (Path): The access$ methods of srgJar, renamed like the sources.
         - reobfSrg, reobfSrgNames (Path): What SpecialSource reobfuscates with, to notch
           names or to srg names.
-        - reobfExcLog (Path): MCInjector's log of the recompiled jar.
+        - reobfAccessors (Path): The access$ methods of the recompiled jar.
         - recompJar, reobfJar (Path): The recompiled jar and its reobfuscated copy.
         - compileLog (Path): javac's output.
     """
@@ -68,10 +68,10 @@ class Side:
     srgJar: Path
     excJar: Path
     classSrg: Path
-    excMeta: Path
+    accessors: Path
     reobfSrg: Path
     reobfSrgNames: Path
-    reobfExcLog: Path
+    reobfAccessors: Path
     recompJar: Path
     reobfJar: Path
     compileLog: Path
@@ -147,10 +147,10 @@ def makeSide(
         srgJar = TEMP_DIR / f"{name}_rg.jar",
         excJar = TEMP_DIR / f"{name}_exc.jar",
         classSrg = TEMP_DIR / f"{name}_ro_cls.srg",
-        excMeta = TEMP_DIR / f"{name}_meta.log",
+        accessors = TEMP_DIR / f"{name}_meta.log",
         reobfSrg = TEMP_DIR / f"{name}_ro.srg",
         reobfSrgNames = TEMP_DIR / f"{name}_ro_srg.srg",
-        reobfExcLog = LOGS_DIR / f"{name}_reobf_exc.log",
+        reobfAccessors = LOGS_DIR / f"{name}_reobf_exc.log",
         recompJar = TEMP_DIR / f"{name}_recomp.jar",
         reobfJar = TEMP_DIR / f"{name}_reobf.jar",
         compileLog = LOGS_DIR / f"{name}_compile.log",

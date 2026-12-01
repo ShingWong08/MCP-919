@@ -1,4 +1,4 @@
-"""astyle (Artistic Style 2.02.1): reformats the sources with conf/astyle.cfg."""
+"""astyle (Artistic Style 3.6.29): reformats the sources with conf/astyle.cfg."""
 
 import itertools
 import os
@@ -20,7 +20,8 @@ def formatSources(side: Side) -> None:
     """
     Reformat every source file, one astyle run per CPU thread at a time. astyle formats
     each file on its own, so the result is byte for byte that of one run over the whole
-    tree, in less than half the time (1,716 files: 11.3 s -> 4.9 s on 8 threads).
+    tree, in less than half the time (astyle 2.02.1, 1,716 files: 11.3 s -> 4.9 s on 8
+    threads).
 
     Parameters:
         Mandatory:
