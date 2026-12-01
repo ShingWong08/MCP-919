@@ -134,7 +134,7 @@ client 和 server 兩邊同時進行；Vineflower 同一時間只跑一個（每
 | `reobf/`、`modsrc/` | `reobfuscate`、`getchangedsrc` 的輸出 | 用完可刪 |
 | `lib/` | 自己加的 library，會加入編譯和執行的 classpath | 按需要 |
 
-**不要把 `jars/`、`src/`、`bin/`、`temp/`、`logs/`、`reobf/`、`modsrc/` 或 Minecraft 檔案 commit 到 git**：裏面是 Minecraft 的代碼，Mojang EULA 不准公開發佈。目前 repo 沒有 `.gitignore`。
+**不要把 `jars/`、`src/`、`bin/`、`temp/`、`logs/`、`reobf/`、`modsrc/` 或 Minecraft 檔案 commit 到 git**：裏面是 Minecraft 的代碼，Mojang EULA 不准公開發佈。repo 的 `.gitignore` 已經忽略這些資料夾、`lib/` 和 `__pycache__/`（`/bin/` 只指根目錄，不影響 `runtime/bin`）。
 
 ---
 
