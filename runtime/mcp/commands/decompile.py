@@ -16,11 +16,19 @@ from mcp.commands.reformat import reformatFixes
 from mcp.commands.updatenames import renameSide
 from mcp.errors import ToolFailed
 from mcp.minecraft.install import installClient
-from mcp.minecraft.libraries import clientLibraries
+from mcp.minecraft.libraries import classpath, clientLibraries
 from mcp.settings import CONF_DIR, LIB_DIR, TEMP_DIR
 from mcp.sides import CLIENT, Side, forEachSide, selectedSides
 from mcp.text import comments, passes
-from mcp.tools import applydiff, astyle, jdk, mcinjector, specialsource, vineflower
+from mcp.tools import (
+    applydiff,
+    astyle,
+    jdk,
+    mcinjector,
+    renamelocals,
+    specialsource,
+    vineflower,
+)
 
 log = logging.getLogger(__name__)
 
@@ -119,6 +127,14 @@ def decompileSide(
         log.warning("!! [%s] renaming disabled !!", side.name)
     else:
         renameSide(side, pool, withJavadoc = not options.noComments)
+        # After the CSV names: getCurrentItem() can then name a local currentItem.
+        log.info("> [%s] Renaming local variables", side.name)
+        try:
+            log.info("- [%s] %s", side.name, renamelocals.renameLocals(side, classpath(side)))
+        except ToolFailed:
+            log.error("!! %s sources do not compile, correct source then run updatemd5 !!",
+                      side.name)
+            raise
 
     if options.noRecompile:
         log.info("!! [%s] recompile disabled !!", side.name)

@@ -89,7 +89,8 @@ def parseArguments() -> argparse.Namespace:
         commands, "decompile", decompile.decompile,
         "decompile, patch, rename and recompile Minecraft",
         "Turn the Minecraft jars into Java sources in src: SpecialSource, MCInjector,"
-        " Vineflower, patches, cleanup, astyle, MCP names and javadoc, then one compile"
+        " Vineflower, patches, cleanup, astyle, MCP names and javadoc, local variable"
+        " names, then one compile"
         " that records which classes are unchanged. A side already decompiled is skipped;"
         " run cleanup first.",
     )
@@ -107,7 +108,8 @@ def parseArguments() -> argparse.Namespace:
     addFlag(command, "-a", "--noreformat", "noReformat",
             "do not clean up or run astyle (comments are still stripped)")
     addFlag(command, "-n", "--norenamer", "noRenamer",
-            "keep srg names such as func_71410_x, and no javadoc")
+            "keep srg names such as func_71410_x and Vineflower's i, d0, itemstack;"
+            " no javadoc")
     addFlag(command, "-g", "--kill_generics", "killGenerics", "erase generic signatures")
     addFlag(command, "-l", "--kill_lvt", "killLvt",
             "erase local variable tables; only with -g, since generics need them")
