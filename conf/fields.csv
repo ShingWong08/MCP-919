@@ -270,6 +270,7 @@ field_110984_i,iconName,0,
 field_110999_b,missingTextureData,0,
 field_111000_c,dataBuffer,0,
 field_111001_a,missingTexture,0,
+field_111019_a,fortressChestContents,2,The weighted list of items that can appear in nether fortress corridor chests.
 field_111020_b,chest,2,
 field_111021_b,chest,2,
 field_111053_a,numericVariablePattern,2,
@@ -486,6 +487,7 @@ field_146010_n,secondaryEffect,2,
 field_146011_o,payment,2,
 field_146012_l,levels,2,
 field_146013_m,primaryEffect,2,
+field_146014_j,beamRenderScale,2,"The beacon beam's fade-in scale from 0 to 1, rising each render call and dropping when rendering was paused."
 field_146015_k,isComplete,2,
 field_146016_i,beamRenderCounter,0,
 field_146020_a,customName,2,
@@ -547,8 +549,10 @@ field_146143_q,iconY,2,
 field_146144_p,iconX,2,
 field_146145_o,iconTexture,2,
 field_146148_q,tier,2,
+field_146149_p,effectId,2,The potion effect id this beacon power button selects.
 field_146151_o,isForward,2,
 field_146152_s,categoryName,2,
+field_146153_r,category,2,The sound category whose volume this slider button controls.
 field_146155_p,pressed,2,
 field_146156_o,volume,2,
 field_146157_o,forward,2,
@@ -652,6 +656,7 @@ field_146342_r,gameMode,0,
 field_146343_z,btnGameMode,0,
 field_146344_y,inMoreWorldOptionsDisplay,0,
 field_146345_x,alreadyGenerated,0,
+field_146346_f,unusedFlag,2,Unused boolean that starts false and is never read or written anywhere in the game.
 field_146347_a,enableButtonsTimer,0,
 field_146348_f,DEMO_BACKGROUND_LOCATION,2,
 field_146349_a,logger,0,
@@ -736,6 +741,7 @@ field_146484_x,currPage,0,
 field_146485_f,commandTextField,0,
 field_146486_g,previousOutputTextField,0,
 field_146487_r,cancelBtn,0,
+field_146488_a,logger,2,Logger for the command block screen (declared but unused).
 field_146489_h,localCommandBlock,0,
 field_146490_i,doneBtn,0,
 field_146491_f,buttonId,0,
@@ -764,10 +770,26 @@ field_146548_r,blockStats,0,
 field_146549_a,parentScreen,0,
 field_146550_h,generalStats,0,
 field_146551_i,itemStats,0,
+field_146554_D,dragState,2,"Mouse drag state of the achievement map: 0 when not pressed, 1 while dragging to scroll."
+field_146555_f,imageWidth,2,Width in pixels of the achievement window background.
 field_146556_E,statFileWriter,0,
+field_146557_g,imageHeight,2,Height in pixels of the achievement window background.
 field_146558_F,loadingAchievements,0,
+field_146559_A,MAX_SCROLL_X,2,"Largest horizontal scroll position allowed, from the rightmost achievement column."
+field_146560_B,MAX_SCROLL_Y,2,"Largest vertical scroll position allowed, from the lowest achievement row."
 field_146561_C,ACHIEVEMENT_BACKGROUND,0,
 field_146562_a,parentScreen,0,
+field_146563_h,lastDragMouseX,2,Mouse X position recorded on the previous frame while dragging the map.
+field_146564_i,lastDragMouseY,2,Mouse Y position recorded on the previous frame while dragging the map.
+field_146565_w,targetScrollX,2,Horizontal scroll position the map is easing towards.
+field_146566_v,scrollY,2,Current vertical scroll position of the achievement map.
+field_146567_u,scrollX,2,Current horizontal scroll position of the achievement map.
+field_146568_t,prevScrollY,2,"Vertical scroll position on the previous tick, used for interpolation."
+field_146569_s,prevScrollX,2,"Horizontal scroll position on the previous tick, used for interpolation."
+field_146570_r,zoom,2,"Zoom factor of the achievement map, from 1 (closest) to 2 (farthest)."
+field_146571_z,MIN_SCROLL_Y,2,"Smallest vertical scroll position allowed, from the topmost achievement row."
+field_146572_y,MIN_SCROLL_X,2,"Smallest horizontal scroll position allowed, from the leftmost achievement column."
+field_146573_x,targetScrollY,2,Vertical scroll position the map is easing towards.
 field_146576_f,MINECRAFT_LOGO,0,
 field_146577_g,VIGNETTE_TEXTURE,0,
 field_146578_s,scrollSpeed,2,
@@ -775,6 +797,7 @@ field_146579_r,totalScrollLength,2,
 field_146580_a,logger,0,
 field_146581_h,time,2,
 field_146582_i,lines,2,
+field_146583_f,nameField,2,Text field where the player types the new name for the world being renamed.
 field_146584_g,saveName,0,
 field_146585_a,parentScreen,0,
 field_146587_f,scaledResolution,0,
@@ -803,7 +826,13 @@ field_146629_g,logger,0,
 field_146630_A,renameButton,0,
 field_146631_B,recreateButton,0,
 field_146632_a,parentScreen,0,
+field_146633_h,lastPlayedDateFormat,2,Date formatter used to show when each world was last played.
+field_146634_i,isLaunchingWorld,2,"Whether a world launch has already been started, so a second launch is ignored."
+field_146635_w,gameModeNames,2,Localized game mode names indexed by game type ID.
+field_146636_v,conversionRequiredText,2,Localized text shown for worlds that must be converted before loading.
+field_146637_u,defaultWorldName,2,Localized default world name used for saves without a display name.
 field_146638_t,availableWorlds,0,
+field_146639_s,saveList,2,Sorted list of saved worlds shown in the selection list.
 field_146640_r,selectedIndex,0,
 field_146641_z,selectButton,0,
 field_146642_y,deleteButton,0,
@@ -982,6 +1011,7 @@ field_147335_k,secretKey,2,
 field_147336_h,connectionTimer,2,
 field_147337_i,loginGameProfile,2,
 field_147365_f,floatingTickCount,2,
+field_147366_g,hasReceivedMovePacket,2,Whether a player movement packet has been processed during the current tick.
 field_147367_d,serverController,2,
 field_147368_e,networkTickCount,2,
 field_147369_b,playerEntity,2,
@@ -1005,6 +1035,7 @@ field_147393_d,networkManager,0,
 field_147394_b,mc,0,
 field_147395_c,previousGuiScreen,0,
 field_147396_a,logger,0,
+field_147403_d,isSuccessful,2,"Whether the status response was handled and the ping sent; if not, the legacy ping is tried after disconnecting."
 field_147411_m,serverIcon,0,
 field_147412_i,playerList,0,
 field_147415_a,logger,0,
@@ -1013,7 +1044,12 @@ field_147425_f,upperLimitNoiseArray,2,
 field_147426_g,depthNoiseArray,2,
 field_147427_d,mainNoiseArray,2,
 field_147428_e,lowerLimitNoiseArray,2,
+field_147429_l,mainNoiseGen,2,Octave noise generator for the main noise that blends between the lower and upper limit noise.
+field_147430_m,surfaceNoiseGen,2,Perlin noise generator that produces the per-column surface depth noise passed to the biomes.
+field_147431_j,lowerLimitNoiseGen,2,Octave noise generator for the lower limit density noise of the terrain.
+field_147432_k,upperLimitNoiseGen,2,Octave noise generator for the upper limit density noise of the terrain.
 field_147433_r,parabolicField,2,
+field_147434_q,densityField,2,The 5x33x5 terrain density grid that setBlocksInChunk interpolates into stone and water.
 field_147436_a,logger,0,
 field_147481_N,processingLoadedTiles,2,
 field_147482_g,loadedTileEntityList,2,
@@ -1308,6 +1344,7 @@ field_148569_a,name,0,
 field_148575_b,replaceExisting,0,
 field_148576_c,category,0,
 field_148577_a,soundList,0,
+field_148583_c,typeName,2,"The name of this sound entry type as written in sounds.json (""file"" or ""event"")."
 field_148589_c,type,0,
 field_148617_f,loaded,0,
 field_148618_g,playTime,0,
@@ -1332,6 +1369,7 @@ field_148655_c,pitch,0,
 field_148656_a,location,0,
 field_148657_b,logger,0,
 field_148658_a,UNIQUE_THREAD_ID,2,
+field_148726_a,soundEventLocation,2,"Location of the sound event this entry refers to, looked up in the sound registry when played."
 field_148731_f,eventVolume,0,
 field_148732_d,category,0,
 field_148733_e,eventPitch,0,
@@ -1688,6 +1726,7 @@ field_150121_P,fancyGraphics,2,
 field_150127_b,iconIndex,0,
 field_150128_a,surroundings,2,
 field_150149_b,modelBlock,2,
+field_150150_a,emptyOctantsByOrientation,2,"For each stair orientation (horizontal facing index, plus 4 for upside-down stairs), the indices of the two block octants the stairs leave empty, which ray tracing skips."
 field_150151_M,modelState,2,
 field_150152_N,hasRaytraced,2,
 field_150153_O,rayTracePass,2,
@@ -1885,6 +1924,8 @@ field_150486_ae,chest,2,
 field_150487_bG,birch_stairs,2,
 field_150488_af,redstone_wire,2,
 field_150490_a,json,2,
+field_150491_b,childEntries,2,The parsed name and value entries inside this compound tag.
+field_150492_b,childElements,2,The parsed elements inside this list tag.
 field_150493_b,jsonValue,2,
 field_150499_b,volume,2,
 field_150500_c,frequency,2,
@@ -1945,6 +1986,7 @@ field_150603_i,height_MidHills,2,
 field_150605_ac,temperatureNoise,2,
 field_150607_aa,mesaPlateau_F,2,
 field_150608_ab,mesaPlateau,2,
+field_150609_ah,secondaryColor,2,"An alternate biome color that equals the main color or a half-brightness copy of it, written by the color setters but not read elsewhere."
 field_150611_aD,baseBiome,2,
 field_150614_aC,isEdge,2,
 field_150615_aC,superIcy,2,
@@ -1964,6 +2006,9 @@ field_150630_aD,BIRCH_TREE,2,
 field_150631_aE,ROOF_TREE,2,
 field_150632_aF,type,2,
 field_150634_aD,spruceGenerator,2,
+field_150635_aE,normalType,2,"Type value for ordinary Extreme Hills, which switches to stone top blocks where the terrain noise is high."
+field_150636_aF,extraTreesType,2,"Type value for the Extreme Hills+ variant, which has extra trees and keeps grass top blocks."
+field_150637_aG,mutatedType,2,"Type value for the mutated Extreme Hills M variant, which uses gravel top blocks at extreme terrain noise values."
 field_150638_aH,type,2,
 field_150639_aC,PINE_GENERATOR,2,
 field_150640_aD,SPRUCE_GENERATOR,2,
@@ -2015,6 +2060,12 @@ field_150815_m,ticked,2,
 field_150816_i,chunkTileEntityMap,2,
 field_150817_t,logger,2,
 field_150828_b,fallbackTranslator,2,
+field_150838_b,isSuccessful,2,Whether the last dispense applied bone meal; picks the click or the fail sound.
+field_150839_b,isSuccessful,2,Whether the last dispense lit a fire; picks the click or the fail sound.
+field_150840_b,defaultBehavior,2,The plain dispense behaviour used when the filled bucket does not fit in the dispenser: drops it as an item.
+field_150841_b,defaultBehavior,2,The plain dispense behaviour used when the bucket's liquid cannot be placed: drops the bucket as an item.
+field_150842_b,defaultBehavior,2,The plain dispense behaviour used when there is no water in front of the dispenser: drops the boat as an item.
+field_150843_b,defaultBehavior,2,The plain dispense behaviour used for potions that are not splash potions: drops them as items.
 field_150844_d,time,2,
 field_150861_f,bottomLeft,2,
 field_150862_g,height,2,
@@ -2026,6 +2077,7 @@ field_150867_a,world,2,
 field_150868_h,width,2,
 field_150875_a,statsData,2,
 field_150885_f,lastStatRequest,2,
+field_150886_g,achievementChanged,2,"True when an achievement was granted or taken since the last stat sync, so the stats are sent to the client right away."
 field_150887_d,statsFile,2,
 field_150888_e,dirty,2,
 field_150889_b,logger,2,
@@ -2436,9 +2488,31 @@ field_152118_bv,chickenJockey,2,
 field_152127_m,streamIndicator,0,
 field_152176_i,serverResourcePacks,0,
 field_152177_g,time,0,
+field_152309_a,parentScreen,2,The screen to return to when this ingest server list is closed.
+field_152310_f,screenTitle,2,The translated title shown at the top of the ingest server screen.
+field_152311_g,serverList,2,The scrolling list of Twitch ingest servers.
+field_152312_a,streamOptions,2,The stream broadcast settings shown as buttons in the upper part of the screen.
+field_152313_r,chatTitle,2,The translated heading shown above the stream chat options.
+field_152314_s,chatTitleY,2,The screen y position at which the chat options heading is drawn.
+field_152315_t,needsStreamRestart,2,"Whether a broadcast setting was changed while streaming, so a restart warning is shown."
+field_152316_f,chatOptions,2,The stream chat settings shown as buttons below the chat heading.
 field_152317_g,parentScreen,0,
+field_152318_h,gameSettings,2,The game settings whose stream options this screen edits.
+field_152319_i,screenTitle,2,The translated title shown at the top of the stream options screen.
+field_152322_a,logger,2,Logger used to report failures to open a help link.
+field_152323_r,messageLines,2,The wrapped lines of the reason message and extra details drawn on the screen.
+field_152324_f,titleText,2,"The ""stream unavailable"" title text."
 field_152325_g,parentScreen,0,
+field_152326_h,reason,2,Why streaming is unavailable.
+field_152327_i,extraDetails,2,Optional extra detail messages appended below the reason message.
+field_152331_a,positiveRoleColor,2,"Text color for subscriber, broadcaster and moderator descriptions."
+field_152332_r,roleDescriptions,2,The lines describing the chat user's modes and subscriptions.
 field_152333_s,stream,0,
+field_152334_t,descriptionLeftX,2,The x position at which the role description lines are drawn.
+field_152335_f,bannedColor,2,Text color for the banned description.
+field_152336_g,specialRoleColor,2,"Text color for administrator, staff and turbo descriptions."
+field_152337_h,userInfo,2,The Twitch chat user this screen shows and moderates.
+field_152338_i,userNameText,2,The chat user's display name as a chat component.
 field_152350_aA,skinManager,0,
 field_152351_aB,scheduledTasks,0,
 field_152352_aC,mcThread,0,
@@ -2490,6 +2564,8 @@ field_152463_r,isEncrypted,2,
 field_152478_a,LOGGER,0,
 field_152499_c,direction,2,
 field_152500_c,direction,2,
+field_152574_m,message,2,The chat component explaining this reason to the player.
+field_152575_n,actionLabel,2,"The label of the optional button that opens a help page for this reason, or null."
 field_152587_j,resourceMode,0,
 field_152594_d,motd,0,
 field_152613_a,FILE_PLAYERBANS,2,
@@ -2520,6 +2596,11 @@ field_152729_b,OLD_PLAYERBAN_FILE,2,
 field_152730_c,OLD_OPS_FILE,2,
 field_152731_d,OLD_WHITELIST_FILE,2,
 field_152732_e,LOGGER,2,
+field_152759_a,elements,2,The fixed-size backing array used as a ring buffer of stored elements.
+field_152760_b,elementClass,2,The element class used to create correctly typed arrays.
+field_152761_c,lock,2,Read-write lock guarding access to the ring buffer.
+field_152762_d,size,2,"Number of elements currently stored, at most the capacity."
+field_152763_e,nextIndex,2,Ring buffer position where the next appended element is written.
 field_152773_a,snooperStats,2,
 field_152774_b,clientStats,2,
 field_152775_d,combatStartTime,2,
@@ -2533,17 +2614,31 @@ field_152795_c,textureManager,0,
 field_152796_d,skinCacheDir,0,
 field_152797_e,sessionService,0,
 field_152798_f,skinCacheLoader,0,
+field_152811_a,GSON,2,Shared Gson instance used to serialize the payload.
 field_152812_b,name,0,
 field_152813_c,description,0,
 field_152814_d,payload,0,
 field_152860_A,ingestServTester,0,
 field_152861_B,logger,0,
+field_152862_C,recentLogMessages,2,"Bounded list of the most recent error and warning messages, shown in crash reports."
 field_152863_D,lastError,0,
 field_152864_E,errorCode,0,
+field_152865_a,streamInfoUpdateInterval,2,Number of seconds between stream info refresh requests (30).
+field_152866_b,captureBufferCount,2,Number of frame buffers allocated for capturing video (3).
 field_152867_c,broadcastListener,0,
+field_152868_d,clientId,2,Twitch application client ID used to initialize the SDK core.
+field_152869_e,clientSecret,2,Twitch application client secret; never used.
+field_152870_f,dllPath,2,Path to the Twitch SDK native libraries; never used.
+field_152871_g,isAudioEnabled,2,Whether audio should be captured when a broadcast starts.
 field_152872_h,streamCore,0,
 field_152873_i,theStream,0,
+field_152874_j,captureBuffers,2,All frame buffers allocated for the current broadcast.
+field_152875_k,freeBuffers,2,Frame buffers currently free to receive a captured frame.
+field_152876_l,isSdkInitialized,2,Whether the Twitch SDK core has been initialized.
+field_152877_m,isUserLoggedIn,2,Whether the user is logged in to Twitch.
+field_152878_n,isShuttingDown,2,"Whether the SDK is shutting down, which suppresses the logout notification."
 field_152879_o,broadcastState,0,
+field_152880_p,userName,2,Twitch user name of the broadcaster.
 field_152881_q,videoParamaters,0,
 field_152882_r,audioParamaters,0,
 field_152883_s,ingestList,0,
@@ -2553,18 +2648,57 @@ field_152886_v,channelInfo,0,
 field_152887_w,userInfo,0,
 field_152888_x,streamInfo,0,
 field_152889_y,archivingState,0,
+field_152890_z,lastStreamInfoUpdateTime,2,System.nanoTime value of the last stream info request.
+field_152938_a,failureCause,2,Error that stopped the real stream from being created.
 field_152949_a,STREAM_MARKER,0,
 field_152950_b,LOGGER,0,
 field_152951_c,broadcastController,0,
 field_152952_d,chatController,0,
 field_152953_e,mc,0,
 field_152954_f,twitchComponent,0,
+field_152955_g,chatUsers,2,Cached chat user info keyed by display name.
 field_152956_h,framebuffer,0,
+field_152957_i,shouldSendMetadata,2,"Whether metadata events are sent with the broadcast, from the game options."
 field_152958_j,targetFPS,0,
+field_152959_k,lastFrameTime,2,System.nanoTime value when the last frame was submitted.
+field_152960_l,isIngestTestFinished,2,Whether an ingest test has finished.
 field_152961_m,loggedIn,0,
+field_152962_n,isStreamPaused,2,Whether the user has paused the stream.
+field_152963_o,isMicKeyDown,2,Whether the microphone toggle key is held down.
 field_152964_p,authFailureReason,0,
+field_152965_q,areLibrariesLoaded,2,Whether the native streaming libraries loaded successfully.
+field_153003_a,chatListener,2,Listener notified of chat events.
+field_153004_b,userName,2,Twitch user name used to connect to chat channels.
+field_153006_d,clientId,2,Twitch client ID used to initialize the SDK core.
+field_153007_e,clientSecret,2,Twitch client secret; never used.
+field_153008_f,twitchChat,2,Twitch SDK chat API instance.
+field_153011_i,chatState,2,Current state of the chat system.
+field_153012_j,authToken,2,Auth token used to connect to chat channels.
+field_153015_m,messageHistorySize,2,Maximum number of messages kept per channel (128).
 field_153018_p,LOGGER,0,
+field_153044_b,testListener,2,Listener notified when the ingest test state changes.
+field_153045_c,stream,2,Twitch SDK stream used to run the bandwidth tests.
+field_153046_d,ingestList,2,List of ingest servers to test.
+field_153047_e,testState,2,Current state of the ingest test.
+field_153048_f,testDurationMillis,2,"How long each server is tested, in milliseconds (8000)."
+field_153049_g,delayBetweenTestsMillis,2,Delay between server tests in milliseconds (2000); never used.
+field_153050_h,totalBytesSent,2,Total bytes sent over RTMP as reported by the stat callback.
+field_153051_i,rtmpState,2,Current RTMP connection state reported by the stat callback.
+field_153052_j,videoParameters,2,Video parameters used for the bandwidth test broadcast.
 field_153053_k,audioParameters,0,
+field_153054_l,testStartTime,2,System time in milliseconds when the current server test started.
+field_153055_m,frameBuffers,2,Randomized frame buffers submitted during the test.
+field_153056_n,isServerTestSuccessful,2,Whether the current server test has not failed.
+field_153057_o,previousStreamCallbacks,2,"Stream callbacks that were set before the test, restored afterwards."
+field_153058_p,previousStatCallbacks,2,"Stat callbacks that were set before the test, restored afterwards."
+field_153059_q,currentServer,2,Ingest server currently being tested.
+field_153060_r,isCancelRequested,2,Whether the whole ingest test has been asked to cancel.
+field_153061_s,shouldSkipServer,2,Whether the current server should be skipped with a zero bitrate.
+field_153062_t,currentServerIndex,2,Index of the server being tested in the ingest list.
+field_153063_u,frameBufferIndex,2,Index of the next frame buffer to submit.
+field_153064_v,lastTotalBytesSent,2,Total bytes sent at the last bitrate calculation.
+field_153065_w,totalProgress,2,Progress of the whole ingest test from 0 to 1.
+field_153066_x,serverProgress,2,Progress of the current server test from 0 to 1.
 field_153196_B,logText,0,
 field_153197_d,nvidia,0,
 field_153198_e,GL_FRAMEBUFFER,0,
@@ -2589,6 +2723,7 @@ field_154318_o,realmsButton,0,
 field_154330_a,proxy,2,
 field_154332_n,eula,1,
 field_154340_k,selectionList,0,
+field_154345_e,isSuccessful,2,"Whether the status response was handled and the ping sent; if not, the failure is logged on disconnect."
 field_154349_a,LOG,1,
 field_154350_b,eulaFile,1,
 field_154351_c,acceptedEULA,1,
@@ -2632,6 +2767,7 @@ field_174913_f,RNG,2,
 field_174924_c,inventoryHeight,2,
 field_174931_f,pistonFacing,2,
 field_174932_a,pistonState,2,
+field_174933_k,pushedEntities,2,"Entities being moved by the piston during the current push, cleared after each push."
 field_174934_k,guardian,0,
 field_174938_d,blurLast,0,
 field_174939_e,mipmapLast,0,
@@ -2696,7 +2832,9 @@ field_175081_S,fogColorBlue,0,
 field_175082_R,fogColorGreen,0,
 field_175083_ad,useShader,0,
 field_175084_ae,frameCount,0,
+field_175090_f,lastPositionUpdateTick,2,"The network tick at which the player's movement was last accepted, used to resend the position after 20 ticks without it."
 field_175091_e,gameProfile,0,
+field_175092_e,pingSentTime,2,"System time in milliseconds when the ping packet was sent, used to measure the round trip."
 field_175107_d,profile,0,
 field_175118_f,patterns,2,
 field_175119_g,patternDataSet,2,
@@ -2808,7 +2946,9 @@ field_175357_i,difficultyButton,2,
 field_175360_f,title,0,
 field_175361_a,parentScreen,0,
 field_175372_K,realmsButton,0,
+field_175373_f,unusedCounter,2,Unused static atomic counter starting at zero that nothing reads or increments.
 field_175374_h,RANDOM,0,
+field_175375_v,unusedFlag,2,Unused boolean that starts true and is never read or written anywhere in the game.
 field_175376_w,playerInventory,0,
 field_175377_u,dispenserInventory,0,
 field_175379_F,playerInventory,0,
@@ -2856,13 +2996,17 @@ field_175502_b,forcedAge,2,
 field_175503_c,forcedAgeTimer,2,
 field_175504_a,growingAge,2,
 field_175506_bl,spawnableBlock,2,
+field_175508_bO,hasValidTextures,2,"Whether the last rebuild of the layered texture paths found valid color, marking and armor indices."
 field_175514_bm,DYE_TO_RGB,2,
 field_175535_bn,jumpDuration,2,
+field_175536_bo,isMidJump,2,Whether the rabbit is in a jump started by setJumping and has not yet landed.
 field_175537_bp,wasOnGround,2,
 field_175538_bq,currentMoveTypeDuration,2,
 field_175539_bk,aiAvoidWolves,2,
+field_175540_bm,jumpTicksElapsed,2,"Ticks elapsed in the current jump animation, counted up until it reaches jumpDuration."
 field_175541_bs,carrotTicks,2,
 field_175542_br,moveType,2,
+field_175543_bt,unusedPlayer,2,A player reference that is never assigned or read and is always null.
 field_175545_bm,avoidEntity,2,
 field_175548_d,name,2,
 field_175560_bz,villagerInventory,2,
@@ -2876,7 +3020,11 @@ field_175588_P,resourcePackHash,2,
 field_175589_i,futureTaskQueue,2,
 field_175590_aa,serverThread,2,
 field_175591_ab,currentTime,2,
+field_175611_D,unusedFlagGamma,2,An unused public boolean flag declared just before renderChunksMany; nothing in the client reads or writes it.
 field_175612_E,renderChunksMany,0,
+field_175613_B,unusedFlagAlpha,2,An unused public boolean flag declared with the other render toggles; nothing in the client reads or writes it.
+field_175614_C,unusedFlagBeta,2,An unused public boolean flag declared with the other render toggles; nothing in the client reads or writes it.
+field_175615_aJ,unusedLongValue,2,An unused long initialised to zero; nothing in the client reads or writes it.
 field_175616_W,renderManager,0,
 field_175617_aL,modelManager,0,
 field_175618_aM,blockRenderDispatcher,0,
@@ -2905,6 +3053,8 @@ field_175800_f,spacing,2,
 field_175801_g,separation,2,
 field_175802_d,WATER_BIOMES,2,
 field_175803_h,MONUMENT_ENEMIES,2,
+field_175815_j,junglePyramidsDispenserContents,2,Weighted loot list (arrows) used to fill the jungle temple's dispenser traps.
+field_175816_i,junglePyramidsChestContents,2,Weighted loot list used to fill the jungle temple's main and hidden chests.
 field_175822_f,WATER,2,
 field_175823_g,GRIDROOM_SOURCE_INDEX,2,
 field_175824_d,DOT_DECO_DATA,2,
@@ -2953,6 +3103,27 @@ field_175966_c,hasOpening,2,
 field_175967_a,index,2,
 field_175972_I,barrier,2,
 field_175973_g,settings,2,
+field_175992_e,twitchCore,2,Twitch SDK core instance.
+field_175993_n,messageFlushInterval,2,Interval in milliseconds at which the SDK flushes chat messages (500).
+field_175994_o,userChangeEventInterval,2,Interval in milliseconds between chat user change events (2000).
+field_175995_l,activeEmoticonMode,2,Emoticon mode in effect since chat was last initialized.
+field_175996_m,emoticonData,2,"Downloaded emoticon data, or null if not loaded."
+field_175997_k,emoticonMode,2,"Requested emoticon tokenization mode, applied at the next initialization."
+field_175998_i,channelListeners,2,Joined chat channels mapped by name to their channel listener.
+field_175999_p,chatApiListener,2,"Callback handler for chat initialization, shutdown and emoticon download events."
+field_176005_A,streamCallbacks,2,Stream callback handler used during the test to track start and stop.
+field_176006_B,statCallbacks,2,Stat callback handler that records the RTMP state and bytes sent.
+field_176007_z,isWaitingForStopCallback,2,Whether a stop request is waiting for its callback.
+field_176008_y,isWaitingForStartCallback,2,Whether a start request is waiting for its callback.
+field_176009_x,isBroadcasting,2,Whether the test broadcast to the current server has started.
+field_176029_e,chatChannel,2,"Name of the joined Twitch chat channel, or null."
+field_176042_f,tokenizedMessages,2,Recent tokenized messages received in this channel.
+field_176043_g,badgeData,2,"Downloaded badge data for this channel, or null if not loaded."
+field_176044_d,channelUsers,2,Users currently in this channel.
+field_176045_e,rawMessages,2,Recent raw messages received in this channel.
+field_176046_b,isAnonymous,2,Whether the channel was joined anonymously.
+field_176047_c,channelState,2,Connection state of this channel.
+field_176048_a,channelName,2,Name of the chat channel.
 field_176076_D,GL_OPERAND2_RGB,0,
 field_176077_E,GL_COMBINE_ALPHA,0,
 field_176078_F,GL_SOURCE0_ALPHA,0,
@@ -2986,6 +3157,7 @@ field_176109_i,tick,2,
 field_176114_d,rotation,2,
 field_176115_b,x,2,
 field_176116_c,y,2,
+field_176117_a,image,2,"The map decoration icon type, returned by getImage."
 field_176146_D,borderSize,2,
 field_176147_E,borderSizeLerpTime,2,
 field_176148_F,borderSizeLerpTarget,2,
@@ -3319,10 +3491,13 @@ field_177098_i,renderOutlines,0,
 field_177103_a,TEXTURE_ARMOR_STAND,0,
 field_177108_a,ENDERMITE_TEXTURES,0,
 field_177114_e,GUARDIAN_TEXTURE,0,
+field_177115_a,lastModelVersion,2,"The ModelGuardian version number seen when the model was last built, used to rebuild the model if that version changes."
 field_177116_j,GUARDIAN_ELDER_TEXTURE,0,
 field_177117_k,GUARDIAN_BEAM_TEXTURE,0,
 field_177118_j,DEFAULT_RES_LOC,0,
 field_177120_j,ZOMBIE_PIGMAN_TEXTURE,0,
+field_177121_n,villagerLayers,2,The layer renderers used when the zombie is a zombie villager.
+field_177122_o,zombieLayers,2,"The layer renderers used for a normal, non-villager zombie."
 field_177126_e,WHITE,0,
 field_177127_a,BROWN,0,
 field_177128_n,TOAST,0,
@@ -3427,6 +3602,7 @@ field_177462_b,GRID_WIDTH,2,
 field_177463_c,world,2,
 field_177464_a,ALL_VALID_STATES,2,A list of all valid block states.
 field_177465_A,redMushroomFeature,2,
+field_177466_i,generateStructures,2,Whether nether fortresses are generated in new chunks.
 field_177467_w,quartzGen,2,
 field_177468_v,hellPortalGen,2,
 field_177469_u,lightGemGen,2,
@@ -3435,6 +3611,7 @@ field_177471_z,brownMushroomFeature,2,
 field_177472_y,hellSpringGen,2,
 field_177473_x,lavaTrapGen,2,
 field_177474_A,oceanMonumentGenerator,2,
+field_177475_o,terrainType,2,"The world type of the world being generated, used to stretch heights in AMPLIFIED worlds."
 field_177476_s,oceanBlockTmpl,2,
 field_177477_r,settings,2,
 field_177488_d,data,2,
@@ -3689,6 +3866,7 @@ field_177942_y,useTemples,2,
 field_177943_af,coalMinHeight,2,
 field_177944_x,useMineShafts,2,
 field_177948_B,streamCallback,0,
+field_177949_C,statCallbacks,2,Stat callback handler that ignores all statistics.
 field_177959_e,NULL_VECTOR,2,
 field_177960_b,y,2,
 field_177961_c,z,2,
@@ -3947,6 +4125,7 @@ field_178695_e,rabbitBody,0,
 field_178696_b,rabbitRightFoot,0,
 field_178697_c,rabbitLeftThigh,0,
 field_178698_a,rabbitLeftFoot,0,
+field_178699_n,unusedRotation,2,Unused float declared next to jumpRotation; it is initialised to 0 and never read or written anywhere.
 field_178700_l,rabbitNose,0,
 field_178701_m,jumpRotation,2,
 field_178702_j,rabbitLeftEar,0,
@@ -4022,6 +4201,7 @@ field_178817_f,locked,2,
 field_178818_g,forceUpdate,2,
 field_178823_g,displaySlots,2,
 field_178827_f,id,2,
+field_178828_g,nameToVisibility,2,Map from each visibility option's internal name to the option.
 field_178830_e,internalName,2,
 field_178862_f,locationCape,0,
 field_178863_g,skinType,0,
@@ -4103,6 +4283,7 @@ field_179075_e,zpass,2,
 field_179076_b,mask,2,
 field_179077_c,fail,2,
 field_179078_a,func,2,
+field_179079_b,referenceValue,2,"Reference value compared against the stencil buffer by glStencilFunc, sitting between the func and mask fields."
 field_179080_c,mask,2,
 field_179081_a,func,2,
 field_179154_f,depthState,0,
@@ -4150,6 +4331,7 @@ field_179197_a,colorLogicOp,0,
 field_179201_b,currentState,0,
 field_179202_a,capability,0,
 field_179203_b,color,0,
+field_179204_c,stencil,2,"Value the stencil buffer is cleared to, kept alongside the depth and color clear values."
 field_179205_a,depth,0,
 field_179206_b,func,0,
 field_179207_c,ref,0,
@@ -4165,6 +4347,8 @@ field_179227_b,theBlock,2,
 field_179228_c,nameFunction,2,
 field_179236_a,block,2,
 field_179239_b,LOGGER,2,
+field_179240_b,isSuccessful,2,Whether the last dispense placed a skull; picks the click or the fail sound.
+field_179241_b,isSuccessful,2,Whether the last dispense placed a pumpkin; picks the click or the fail sound.
 field_179243_f,name,2,
 field_179247_h,directionMaps,2,
 field_179261_f,LONG,2,
@@ -4175,6 +4359,7 @@ field_179265_c,DOUBLE,2,
 field_179266_j,SPLITTER,2,
 field_179267_h,INTEGER,2,
 field_179268_i,DOUBLE_UNTYPED,2,
+field_179273_b,INT_ARRAY_PATTERN,2,"Regex matching a bracketed list of integers, which is parsed as an int array instead of a tag list."
 field_179282_b,isLoaded,2,
 field_179283_a,value,2,
 field_179294_g,direction,2,
@@ -4345,6 +4530,7 @@ field_179719_b,status,2,
 field_179720_a,hash,2,
 field_179723_a,pos,2,
 field_179725_b,position,2,
+field_179726_a,NO_BLOCK_POSITION,2,"Placeholder position (-1, -1, -1) sent when the player uses an item without targeting a block."
 field_179729_a,id,2,
 field_179733_a,compressionTreshold,2,
 field_179735_f,mapMaxX,2,
@@ -4437,10 +4623,13 @@ field_180001_A,MAX_NAME_LENGTH,2,
 field_180049_j,name,2,
 field_180051_h,ID_LOOKUP,2,
 field_180052_i,networkID,2,
+field_180058_f,bitIndex,2,The bit position of this flag in the packed relative-position flag byte.
 field_180068_d,canJump,2,
 field_180070_c,theEntity,2,
 field_180076_f,speed,2,
+field_180077_g,upwardsMotion,2,Upward motion given to the rabbit when it jumps with this move type.
 field_180084_h,duration,2,
+field_180085_i,jumpDuration,2,"Number of ticks a jump of this move type lasts, copied into the rabbit's jumpDuration."
 field_180091_b,chunkPosCrammed,2,
 field_180092_c,blockState,2,
 field_180110_a,ENTITY_PLACEMENTS,2,
@@ -4449,7 +4638,17 @@ field_180126_g,stringToIDMapping,2,
 field_180132_d,NOT_SPECTATING,2,
 field_180137_b,lightningBolt,2,
 field_180140_r,isThornsDamage,2,
+field_180143_D,placeholderId28,2,Always-null placeholder declared in the slot for unused potion ID 28.
+field_180144_E,placeholderId29,2,Always-null placeholder declared in the slot for unused potion ID 29.
+field_180145_F,placeholderId30,2,Always-null placeholder declared in the slot for unused potion ID 30.
+field_180146_G,placeholderId31,2,Always-null placeholder declared in the slot for unused potion ID 31.
+field_180147_A,placeholderId25,2,Always-null placeholder declared in the slot for unused potion ID 25.
+field_180148_B,placeholderId26,2,Always-null placeholder declared in the slot for unused potion ID 26.
+field_180149_C,placeholderId27,2,Always-null placeholder declared in the slot for unused potion ID 27.
+field_180150_I,potionsByLocation,2,Map from each potion's resource location to the potion.
+field_180151_b,placeholderId0,2,Always-null placeholder declared in the slot for unused potion ID 0.
 field_180152_w,healthBoost,2,
+field_180153_z,placeholderId24,2,Always-null placeholder declared in the slot for unused potion ID 24.
 field_180155_a,LOGGER,2,
 field_180156_h,showParticles,2,
 field_180161_b,lock,2,
@@ -4578,6 +4777,8 @@ field_181120_e,width,2,
 field_181121_f,height,2,
 field_181122_g,depth,2,
 field_181125_e,CLIENT_EPOLL_EVENTLOOP,2,
+field_181136_e,minStateId,2,"The lowest connection state ID, used as the offset into the states-by-ID array."
+field_181137_f,maxStateId,2,The highest connection state ID.
 field_181141_b,SERVER_EPOLL_EVENTLOOP,2,
 field_181149_aW,CLOUDS_TYPES,0,
 field_181150_U,useNativeTransport,0,
@@ -4648,6 +4849,26 @@ field_181715_o,TEX_2F,0,
 field_181716_p,TEX_2S,0,
 field_181717_q,NORMAL_3B,0,
 field_181718_r,PADDING_1B,0,
+field_181723_aa,chestOpenedStat,2,Statistic counting how many times the player opened a chest.
+field_181724_H,cakeSlicesEatenStat,2,Statistic counting how many cake slices the player ate.
+field_181725_I,cauldronFilledStat,2,Statistic counting how many times the player filled a cauldron.
+field_181726_J,cauldronUsedStat,2,Statistic counting how many times the player took water from a cauldron.
+field_181727_K,armorCleanedStat,2,Statistic counting how many times the player washed dyed leather armor in a cauldron.
+field_181728_L,bannerCleanedStat,2,Statistic counting how many times the player washed a banner pattern off in a cauldron.
+field_181729_M,brewingStandInteractionStat,2,Statistic counting how many times the player opened a brewing stand.
+field_181730_N,beaconInteractionStat,2,Statistic counting how many times the player opened a beacon.
+field_181731_O,dropperInspectedStat,2,Statistic counting how many times the player opened a dropper.
+field_181732_P,hopperInspectedStat,2,Statistic counting how many times the player opened a hopper.
+field_181733_Q,dispenserInspectedStat,2,Statistic counting how many times the player opened a dispenser.
+field_181734_R,noteblockPlayedStat,2,Statistic counting how many times the player played a note block.
+field_181735_S,noteblockTunedStat,2,Statistic counting how many times the player tuned a note block.
+field_181736_T,flowerPottedStat,2,Statistic counting how many flowers the player put into flower pots.
+field_181737_U,trappedChestTriggeredStat,2,Statistic counting how many times the player triggered a trapped chest.
+field_181738_V,enderChestOpenedStat,2,Statistic counting how many times the player opened an ender chest.
+field_181739_W,itemEnchantedStat,2,Statistic counting how many items the player enchanted.
+field_181740_X,recordPlayedStat,2,Statistic counting how many music discs the player played in a jukebox.
+field_181741_Y,furnaceInteractionStat,2,Statistic counting how many times the player opened a furnace.
+field_181742_Z,craftingTableInteractionStat,2,Statistic counting how many times the player opened a crafting table.
 field_181745_e,values,2,
 field_181752_a,frames,0,
 field_181753_b,lastIndex,0,
@@ -4656,6 +4877,7 @@ field_181755_d,index,0,
 field_181757_a,CACHE,0,
 field_183007_a,EXIT_MESSAGE,2,
 field_183008_d,handled,2,
+field_183009_e,hasReceivedStatus,2,Whether a status response already arrived; a second one closes the connection.
 field_183014_e,flushing,2,
 field_183018_l,incompatibleResourcePacks,0,
 field_183020_d,INCOMPATIBLE,2,
@@ -6388,6 +6610,7 @@ field_77002_a,scale,0,
 field_77013_a,modelMinecart,0,
 field_77023_b,zLevel,0,
 field_77045_g,mainModel,0,
+field_77070_b,scaleMultiplier,2,A scale-like multiplier passed as the last constructor argument (1.0 by default) that nothing in 1.8.9 reads.
 field_77071_a,modelBipedMain,0,
 field_77073_a,scale,0,
 field_77077_b,rnd,0,
@@ -6918,6 +7141,7 @@ field_82388_c,keyValueListPattern,2,
 field_82389_a,tokenPattern,2,
 field_82401_a,skeletonHeadModel,0,
 field_82432_p,zombieVillagerModel,0,
+field_82434_o,zombieModel,2,"The normal zombie biped model, restored as the main model for non-villager zombies."
 field_82483_a,itemDispenseBehaviorProvider,2,
 field_82569_d,step,2,Incremented each time the map attempts to rescan its surroundings. Used to reveal new regions over several seconds instead of all at once.
 field_82575_g,totalTime,2,
@@ -7054,6 +7278,7 @@ field_85092_a,key,2,
 field_85095_o,debugBoundingBox,0,
 field_85159_M,isAdventureModeExempt,2,
 field_85177_Q,worldTeleporter,2,
+field_85178_v,lastRidingEntity,2,The entity the tracked entity was riding when the last attach packet was sent to tracking players.
 field_85183_f,currentItemHittingBlock,0,
 field_85185_A,touchscreen,0,
 field_85190_d,destinationCoordinateKeys,2,

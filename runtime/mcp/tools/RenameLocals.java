@@ -37,6 +37,7 @@ import java.util.TreeMap;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Stream;
+import javax.lang.model.SourceVersion;
 import javax.lang.model.element.Element;
 import javax.lang.model.element.ElementKind;
 import javax.lang.model.element.ExecutableElement;
@@ -47,6 +48,7 @@ import javax.lang.model.type.DeclaredType;
 import javax.lang.model.type.TypeKind;
 import javax.lang.model.type.TypeMirror;
 import javax.lang.model.util.Elements;
+import javax.lang.model.util.Types;
 import javax.tools.Diagnostic;
 import javax.tools.DiagnosticCollector;
 import javax.tools.JavaCompiler;
@@ -59,10 +61,11 @@ import javax.tools.ToolProvider;
  * itemstack) and to the parameters no mapping names (p_1234_1_). javac reads and checks the
  * whole source tree first, so every name is resolved exactly as the compiler resolves it. A
  * variable only gets a name that nothing else in its method uses, not even a field a nested
- * class inherits, so no reference can change what it points to.
+ * class inherits, so no reference can change what it points to. Names chosen by hand in the
+ * names table come first; every candidate is listed with its key, so more can be added.
  *
  * Run: java --add-exports jdk.compiler/com.sun.tools.javac.tree=ALL-UNNAMED
- *      RenameLocals.java <source folder> <classpath>
+ *      RenameLocals.java <source folder> <classpath> <names table> <listing to write>
  */
 public final class RenameLocals {
 
@@ -71,10 +74,15 @@ public final class RenameLocals {
     private static final Pattern TYPE_ONLY_NAME = Pattern.compile("[a-z]\\d*|flag\\d*");
     // Parameters no mapping names, and locals MCInjector left: p_1234_1_, p_i1234_1_, lvt_5_1_.
     private static final Pattern SRG_NAME = Pattern.compile("p_i?\\d+_\\d+_|lvt_\\d+_\\d+_");
-    // Parameter names that say nothing: those of class files without debug information
-    // (arg0, var1, par1) and Vineflower's own. x, y and z are coordinates, so they count.
-    private static final Pattern MEANINGLESS_NAME =
-        Pattern.compile("(?:arg|var|par|p)\\d+|[a-wA-W]\\d*|flag\\d*|" + SRG_NAME.pattern());
+    // A parameter's srg name is unique in the whole game, so it is its own key in the table.
+    private static final Pattern PARAMETER_SRG_NAME = Pattern.compile("p_i?\\d+_\\d+_");
+    // Fields and methods no mapping names: field_175092_e, func_152743_a.
+    private static final Pattern MEMBER_SRG_NAME = Pattern.compile("(?:field|func)_\\d+_\\w+");
+    // Names that say nothing: those of class files without debug information (arg0, var1,
+    // par1), Vineflower's own, and srg names. x, y and z are coordinates, so they count.
+    private static final Pattern MEANINGLESS_NAME = Pattern.compile(
+        "(?:arg|var|par|p)\\d+|[a-wA-W]\\d*|flag\\d*|" + SRG_NAME.pattern() + "|"
+        + MEMBER_SRG_NAME.pattern());
     private static final Pattern TRAILING_DIGITS = Pattern.compile("\\d+$");
     // getMaxHealth() -> maxHealth.
     private static final Pattern GETTER = Pattern.compile("get([A-Z]\\w*)");
@@ -110,9 +118,16 @@ public final class RenameLocals {
         ElementKind.RESOURCE_VARIABLE, ElementKind.PARAMETER);
     // Shown when javac rejects the sources; the first few errors say what is wrong.
     private static final int MAX_ERRORS_SHOWN = 20;
+    // One row per variable that could be renamed: where it is, the key the names table
+    // uses for it, and the name it got. People and tools read it to name variables by hand.
+    private static final String LISTING_HEADER = "file\tline\tkey\tkind\told\tnew\treason\n";
 
     private final Trees trees;
     private final Elements elements;
+    private final Types types;
+    private final Path sourceDir;
+    private final Map<String, String> tableNames;
+    private final StringBuilder listing = new StringBuilder(LISTING_HEADER);
     private final Map<String, Integer> counts = new LinkedHashMap<>();
 
     /**
@@ -134,30 +149,51 @@ public final class RenameLocals {
     }
 
     /**
+     * The name a variable gets and where it came from.
+     *
+     * Parameters:
+     *     Mandatory:
+     *         - name (String): e.g. "currentItem".
+     *         - reason (String): e.g. "from its value", "from the table", "kept".
+     */
+    private record Choice(
+        String name,
+        String reason
+    ) {
+    }
+
+    /**
      * Keep the analysed compiler state that every file's renaming reads.
      *
      * Parameters:
      *     Mandatory:
-     *         - trees (Trees): Elements and positions of the parsed trees.
-     *         - elements (Elements): Members of the classes, inherited ones included.
+     *         - task (JavacTask): The parsed and analysed sources.
+     *         - sourceDir (Path): Their folder, for the file names in the listing.
+     *         - tableNames (Map<String, String>): Names chosen by hand, by variable key.
      */
-    private RenameLocals(Trees trees, Elements elements) {
-        this.trees = trees;
-        this.elements = elements;
+    private RenameLocals(JavacTask task, Path sourceDir, Map<String, String> tableNames) {
+        this.trees = Trees.instance(task);
+        this.elements = task.getElements();
+        this.types = task.getTypes();
+        this.sourceDir = sourceDir;
+        this.tableNames = tableNames;
     }
 
     /**
-     * Parse and check every source file, then rename the variables of each file in place.
+     * Parse and check every source file, rename the variables of each file in place, and
+     * list every variable that could be renamed.
      *
      * Parameters:
      *     Mandatory:
-     *         - arguments (String[]): The source folder, then the classpath to compile it with.
+     *         - arguments (String[]): The source folder, the classpath to compile it with,
+     *           the names table (conf/variables.csv, may be missing) and the listing to write.
      * Raises:
      *     IOException: A source file could not be read or written.
      */
     public static void main(String[] arguments) throws IOException {
+        Path sourceDir = Path.of(arguments[0]);
         List<Path> sources = new ArrayList<>();
-        try (Stream<Path> paths = Files.walk(Path.of(arguments[0]))) {
+        try (Stream<Path> paths = Files.walk(sourceDir)) {
             Iterator<Path> iterator = paths.iterator();
             while (iterator.hasNext()) {
                 Path eachPath = iterator.next();
@@ -181,15 +217,45 @@ public final class RenameLocals {
         task.analyze();
         exitOnErrors(diagnostics);
 
-        RenameLocals renamer = new RenameLocals(Trees.instance(task), task.getElements());
+        RenameLocals renamer = new RenameLocals(task, sourceDir, readTable(Path.of(arguments[2])));
         int changedFiles = 0;
         for (CompilationUnitTree eachUnit : units) {
             if (renamer.renameFile(eachUnit)) {
                 changedFiles++;
             }
         }
+        Files.writeString(Path.of(arguments[3]), renamer.listing, StandardCharsets.UTF_8);
         System.out.println("RenameLocals: " + sources.size() + " files, " + changedFiles
             + " changed, " + renamer.counts);
+    }
+
+    /**
+     * Read the names chosen by hand: "variable,name" rows, where variable is a parameter's
+     * srg name (p_1234_1_) or "class member vineflowerName#n" as the listing writes it.
+     *
+     * Parameters:
+     *     Mandatory:
+     *         - table (Path): conf/variables.csv; a missing file means no names.
+     * Returns:
+     *     Map<String, String>: variable -> name.
+     * Raises:
+     *     IOException: The file exists but cannot be read.
+     */
+    private static Map<String, String> readTable(Path table) throws IOException {
+        Map<String, String> names = new HashMap<>();
+        if (!Files.isRegularFile(table)) {
+            return names;
+        }
+
+        List<String> lines = Files.readAllLines(table, StandardCharsets.UTF_8);
+        for (String eachLine : lines.subList(1, lines.size())) {
+            int comma = eachLine.lastIndexOf(',');
+            if (comma > 0) {
+                names.put(eachLine.substring(0, comma), eachLine.substring(comma + 1).strip());
+            }
+        }
+
+        return names;
     }
 
     /**
@@ -322,9 +388,13 @@ public final class RenameLocals {
 
             @Override
             public Void visitVariable(VariableTree variable, Void unused) {
-                usedNames.add(variable.getName().toString());
+                String name = variable.getName().toString();
+                usedNames.add(name);
                 Element element = trees.getElement(getCurrentPath());
-                if (element != null && isCandidate(element)) {
+                // javac adds constructors to anonymous classes whose parameters are in no
+                // source text; only a name written where javac says it is can be renamed.
+                boolean isWritten = text.startsWith(name, ((JCTree) variable).pos);
+                if (element != null && isWritten && isCandidate(element)) {
                     String assignedName = null;
                     if (variable.getInitializer() != null) {
                         assignedName = nameFromValue(
@@ -374,28 +444,205 @@ public final class RenameLocals {
             }
         }.scan(memberPath, null);
 
-        SourcePositions positions = trees.getSourcePositions();
-        for (Variable eachVariable : variables.values()) {
-            String oldName = eachVariable.tree().getName().toString();
-            String newName = chooseName(eachVariable, usedAs.get(eachVariable.element()));
-            if (newName == null || newName.equals(oldName)) {
-                count("kept");
+        Map<Variable, String> keys = variableKeys(memberPath, variables.values());
+        Map<Variable, Choice> choices = new LinkedHashMap<>();
+        // Parameters that share one srg name (overrides in two anonymous classes of one
+        // initializer) share one old name too, so one new name keeps every reference as it was.
+        Map<String, String> sharedNames = new HashMap<>();
+        // Names from the table first, so no automatic name can take them.
+        for (Map.Entry<Variable, String> eachEntry : keys.entrySet()) {
+            String tableName = tableNames.get(eachEntry.getValue());
+            if (tableName == null) {
                 continue;
             }
-            String uniqueName = newName;
+            String oldName = eachEntry.getKey().tree().getName().toString();
+            boolean isShared = tableName.equals(sharedNames.get(eachEntry.getValue()));
+            boolean isFree = tableName.equals(oldName) || isShared
+                || !usedNames.contains(tableName);
+            if (usable(tableName) == null || !SourceVersion.isIdentifier(tableName) || !isFree) {
+                System.out.println("warning: " + eachEntry.getValue() + " cannot be named "
+                    + tableName + "; named automatically");
+                count("table name not usable");
+                continue;
+            }
+            usedNames.add(tableName);
+            if (PARAMETER_SRG_NAME.matcher(eachEntry.getValue()).matches()) {
+                sharedNames.put(eachEntry.getValue(), tableName);
+            }
+            choices.put(eachEntry.getKey(), new Choice(tableName, "from the table"));
+        }
+        for (Variable eachVariable : variables.values()) {
+            if (choices.containsKey(eachVariable)) {
+                continue;
+            }
+            String oldName = eachVariable.tree().getName().toString();
+            Choice choice = chooseName(eachVariable, usedAs.get(eachVariable.element()));
+            if (choice == null || choice.name().equals(oldName)) {
+                choices.put(eachVariable, new Choice(oldName, "kept"));
+                continue;
+            }
+            String uniqueName = choice.name();
             int suffix = 2;
             while (usedNames.contains(uniqueName)) {
-                uniqueName = newName + suffix;
+                uniqueName = choice.name() + suffix;
                 suffix++;
             }
             usedNames.add(uniqueName);
+            choices.put(eachVariable, new Choice(uniqueName, choice.reason()));
+        }
 
-            addEdit(edits, text, ((JCTree) eachVariable.tree()).pos, oldName, uniqueName);
-            for (IdentifierTree eachReference : references.getOrDefault(eachVariable.element(), List.of())) {
+        SourcePositions positions = trees.getSourcePositions();
+        for (Map.Entry<Variable, Choice> eachEntry : choices.entrySet()) {
+            Variable variable = eachEntry.getKey();
+            String oldName = variable.tree().getName().toString();
+            String newName = eachEntry.getValue().name();
+            int declaration = ((JCTree) variable.tree()).pos;
+            count(eachEntry.getValue().reason());
+            addListing(unit, declaration, keys.get(variable), variable, newName,
+                       eachEntry.getValue().reason());
+            if (newName.equals(oldName)) {
+                continue;
+            }
+            addEdit(edits, text, declaration, oldName, newName);
+            for (IdentifierTree eachReference : references.getOrDefault(variable.element(), List.of())) {
                 int start = (int) positions.getStartPosition(unit, eachReference);
-                addEdit(edits, text, start, oldName, uniqueName);
+                addEdit(edits, text, start, oldName, newName);
             }
         }
+    }
+
+    /**
+     * The key each variable has in the names table: a parameter's srg name, which is unique
+     * in the whole game, or "class member name#n" for the n-th variable Vineflower gave that
+     * name in the member, e.g. "net/minecraft/entity/Entity moveEntity(DDD)V d5#1".
+     *
+     * Parameters:
+     *     Mandatory:
+     *         - memberPath (TreePath): The member the variables belong to.
+     *         - variables (Iterable<Variable>): Its candidates, in source order.
+     * Returns:
+     *     Map<Variable, String>: variable -> key, in source order.
+     */
+    private Map<Variable, String> variableKeys(
+        TreePath memberPath,
+        Iterable<Variable> variables
+    ) {
+        String memberKey = memberKey(memberPath);
+        Map<String, Integer> seenNames = new HashMap<>();
+        Map<Variable, String> keys = new LinkedHashMap<>();
+
+        for (Variable eachVariable : variables) {
+            String name = eachVariable.tree().getName().toString();
+            if (PARAMETER_SRG_NAME.matcher(name).matches()) {
+                keys.put(eachVariable, name);
+                continue;
+            }
+            int ordinal = seenNames.merge(name, 1, Integer::sum);
+            keys.put(eachVariable, memberKey + " " + name + "#" + ordinal);
+        }
+
+        return keys;
+    }
+
+    /**
+     * Name a class member the way the names table does: its class's binary name, then the
+     * method's name and descriptor, "<clinit>" or "<init>{}" for an initializer block, or
+     * "=field" for a field's initializer.
+     *
+     * Parameters:
+     *     Mandatory:
+     *         - memberPath (TreePath): A method, initializer block or field.
+     * Returns:
+     *     String: e.g. "net/minecraft/entity/Entity moveEntity(DDD)V".
+     */
+    private String memberKey(TreePath memberPath) {
+        TypeElement owner = (TypeElement) trees.getElement(memberPath.getParentPath());
+        String className = elements.getBinaryName(owner).toString().replace('.', '/');
+        Tree member = memberPath.getLeaf();
+
+        String memberName;
+        if (member instanceof MethodTree) {
+            ExecutableElement method = (ExecutableElement) trees.getElement(memberPath);
+            StringBuilder descriptor = new StringBuilder("(");
+            for (VariableElement eachParameter : method.getParameters()) {
+                descriptor.append(descriptor(eachParameter.asType()));
+            }
+            descriptor.append(')').append(descriptor(method.getReturnType()));
+            memberName = method.getSimpleName() + descriptor.toString();
+        } else if (member instanceof BlockTree block && block.isStatic()) {
+            memberName = "<clinit>";
+        } else if (member instanceof BlockTree) {
+            memberName = "<init>{}";
+        } else {
+            memberName = "=" + ((VariableTree) member).getName();
+        }
+
+        return className + " " + memberName;
+    }
+
+    /**
+     * The JVM descriptor of a type, after erasure: I, [D, Lnet/minecraft/util/BlockPos;.
+     *
+     * Parameters:
+     *     Mandatory:
+     *         - type (TypeMirror): A parameter or return type.
+     * Returns:
+     *     String: Its descriptor.
+     * Raises:
+     *     IllegalStateException: The type has no descriptor, which javac never gives here.
+     */
+    private String descriptor(TypeMirror type) {
+        TypeMirror erased = types.erasure(type);
+
+        return switch (erased.getKind()) {
+            case BOOLEAN -> "Z";
+            case BYTE -> "B";
+            case CHAR -> "C";
+            case SHORT -> "S";
+            case INT -> "I";
+            case LONG -> "J";
+            case FLOAT -> "F";
+            case DOUBLE -> "D";
+            case VOID -> "V";
+            case ARRAY -> "[" + descriptor(((ArrayType) erased).getComponentType());
+            case DECLARED -> "L" + elements.getBinaryName(
+                (TypeElement) ((DeclaredType) erased).asElement()).toString().replace('.', '/')
+                + ";";
+            default -> throw new IllegalStateException("no descriptor for " + type);
+        };
+    }
+
+    /**
+     * Add one variable's row to the listing.
+     *
+     * Parameters:
+     *     Mandatory:
+     *         - unit (CompilationUnitTree): Its file.
+     *         - declaration (int): Where its name is declared.
+     *         - key (String): Its key in the names table.
+     *         - variable (Variable): The variable.
+     *         - newName (String): The name it gets; its old name when kept.
+     *         - reason (String): Where the name came from, e.g. "from its value".
+     */
+    private void addListing(
+        CompilationUnitTree unit,
+        int declaration,
+        String key,
+        Variable variable,
+        String newName,
+        String reason
+    ) {
+        Path file = sourceDir.toAbsolutePath().relativize(Path.of(unit.getSourceFile().toUri()));
+        String kind = "local";
+        if (variable.element().getKind() == ElementKind.PARAMETER) {
+            kind = "param";
+        }
+
+        listing.append(file.toString().replace('\\', '/')).append('\t')
+            .append(unit.getLineMap().getLineNumber(declaration)).append('\t')
+            .append(key).append('\t').append(kind).append('\t')
+            .append(variable.tree().getName()).append('\t').append(newName).append('\t')
+            .append(reason).append('\n');
     }
 
     /**
@@ -476,9 +723,10 @@ public final class RenameLocals {
      *         - variable (Variable): A candidate.
      *         - usedAs (String): The parameter or field it is first passed to, or null.
      * Returns:
-     *     String: The name before it is made unique, or null to keep the current one.
+     *     Choice: The name before it is made unique and where it came from, or null to keep
+     *     the current one.
      */
-    private String chooseName(
+    private Choice chooseName(
         Variable variable,
         String usedAs
     ) {
@@ -492,20 +740,23 @@ public final class RenameLocals {
 
         if (variable.element().getKind() == ElementKind.PARAMETER) {
             if (fromUse != null) {
-                return counted(fromUse, "parameter");
+                return new Choice(fromUse, "from its use");
             }
-            return counted(fromType, "parameter");
+            if (fromType != null) {
+                return new Choice(fromType, "from its type");
+            }
+            return null;
         }
         boolean isWholeNumber = type.getKind() == TypeKind.INT || type.getKind() == TypeKind.LONG;
         if (variable.isLoopCounter() && isWholeNumber) {
-            return counted("index", "loop counter");
+            return new Choice("index", "loop counter");
         }
         String fromValue = usable(variable.assignedName());
         if (fromValue != null) {
-            return counted(fromValue, "from its value");
+            return new Choice(fromValue, "from its value");
         }
         if (fromUse != null) {
-            return counted(fromUse, "from its use");
+            return new Choice(fromUse, "from its use");
         }
         // List list, Object object: the type's name already is the name.
         String oldBase = TRAILING_DIGITS.matcher(variable.tree().getName().toString())
@@ -514,7 +765,7 @@ public final class RenameLocals {
             return null;
         }
 
-        return counted(fromType, "from its type");
+        return new Choice(fromType, "from its type");
     }
 
     /**
@@ -529,24 +780,6 @@ public final class RenameLocals {
     private static String usable(String name) {
         if (name == null || JAVA_KEYWORDS.contains(name)) {
             return null;
-        }
-
-        return name;
-    }
-
-    /**
-     * Count a chosen name under its reason for the summary.
-     *
-     * Parameters:
-     *     Mandatory:
-     *         - name (String): The chosen name, or null when there is none.
-     *         - reason (String): Where it came from, e.g. "from its value".
-     * Returns:
-     *     String: name, unchanged.
-     */
-    private String counted(String name, String reason) {
-        if (name != null) {
-            count(reason);
         }
 
         return name;
@@ -603,9 +836,10 @@ public final class RenameLocals {
             String field = member.getIdentifier().toString();
             boolean isField = element != null && element.getKind() == ElementKind.FIELD;
             boolean isArrayLength = element == null && field.equals("length");
-            // Fields like stone or posX; not constants like UP or MAX_VALUE.
+            // Fields like stone or posX; not constants like UP or MAX_VALUE, nor field_1_a.
             boolean isLowerCase = !field.equals(field.toUpperCase());
-            if ((isField || isArrayLength) && isLowerCase) {
+            boolean isNamed = !MEMBER_SRG_NAME.matcher(field).matches();
+            if ((isField || isArrayLength) && isLowerCase && isNamed) {
                 return field;
             }
         }
