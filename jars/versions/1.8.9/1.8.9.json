@@ -1,0 +1,449 @@
+{
+  "assetIndex": {
+    "id": "1.8",
+    "sha1": "f6ad102bcaa53b1a58358f16e376d548d44933ec",
+    "size": 78494,
+    "totalSize": 114885064,
+    "url": "https://launchermeta.mojang.com/v1/packages/f6ad102bcaa53b1a58358f16e376d548d44933ec/1.8.json"
+  },
+  "assets": "1.8",
+  "complianceLevel": 0,
+  "downloads": {
+    "client": {
+      "sha1": "3870888a6c3d349d3771a3e9d16c9bf5e076b908",
+      "size": 8461484,
+      "url": "https://launcher.mojang.com/v1/objects/3870888a6c3d349d3771a3e9d16c9bf5e076b908/client.jar"
+    },
+    "server": {
+      "sha1": "b58b2ceb36e01bcd8dbf49c8fb66c55a9f0676cd",
+      "size": 8320755,
+      "url": "https://launcher.mojang.com/v1/objects/b58b2ceb36e01bcd8dbf49c8fb66c55a9f0676cd/server.jar"
+    },
+    "windows_server": {
+      "sha1": "5143618265b8a2d1d28bcadf206b7327738c2670",
+      "size": 8714995,
+      "url": "https://launcher.mojang.com/v1/objects/5143618265b8a2d1d28bcadf206b7327738c2670/windows_server.exe"
+    }
+  },
+  "id": "1.8.9",
+  "javaVersion": {
+    "component": "java-runtime-epsilon",
+    "majorVersion": 25
+  },
+  "libraries": [
+    {
+      "name": "org.lwjgl:lwjgl:3.4.3",
+      "downloads": {
+        "artifact": {
+          "path": "org/lwjgl/lwjgl/3.4.3/lwjgl-3.4.3.jar",
+          "sha1": "7ab5265a73d8a959ed62332d546536ae6be2f0d5",
+          "size": 1255440,
+          "url": "https://repo1.maven.org/maven2/org/lwjgl/lwjgl/3.4.3/lwjgl-3.4.3.jar"
+        }
+      }
+    },
+    {
+      "name": "org.lwjgl:lwjgl:3.4.3:natives-windows",
+      "downloads": {
+        "artifact": {
+          "path": "org/lwjgl/lwjgl/3.4.3/lwjgl-3.4.3-natives-windows.jar",
+          "sha1": "27e3d2f08b2bcf4fb56a58b836d9437419b980d7",
+          "size": 178848,
+          "url": "https://repo1.maven.org/maven2/org/lwjgl/lwjgl/3.4.3/lwjgl-3.4.3-natives-windows.jar"
+        }
+      }
+    },
+    {
+      "name": "org.lwjgl:lwjgl-glfw:3.4.3",
+      "downloads": {
+        "artifact": {
+          "path": "org/lwjgl/lwjgl-glfw/3.4.3/lwjgl-glfw-3.4.3.jar",
+          "sha1": "06ef4a0ab443924a1efb5dd6afdaa7bb25d36b44",
+          "size": 152633,
+          "url": "https://repo1.maven.org/maven2/org/lwjgl/lwjgl-glfw/3.4.3/lwjgl-glfw-3.4.3.jar"
+        }
+      }
+    },
+    {
+      "name": "org.lwjgl:lwjgl-glfw:3.4.3:natives-windows",
+      "downloads": {
+        "artifact": {
+          "path": "org/lwjgl/lwjgl-glfw/3.4.3/lwjgl-glfw-3.4.3-natives-windows.jar",
+          "sha1": "c01f7ecbbe1b7cfa8b867c18006c19301967dcec",
+          "size": 173421,
+          "url": "https://repo1.maven.org/maven2/org/lwjgl/lwjgl-glfw/3.4.3/lwjgl-glfw-3.4.3-natives-windows.jar"
+        }
+      }
+    },
+    {
+      "name": "org.lwjgl:lwjgl-opengl:3.4.3",
+      "downloads": {
+        "artifact": {
+          "path": "org/lwjgl/lwjgl-opengl/3.4.3/lwjgl-opengl-3.4.3.jar",
+          "sha1": "b81769ee48050f8c71e70839505f350bf9219d90",
+          "size": 953649,
+          "url": "https://repo1.maven.org/maven2/org/lwjgl/lwjgl-opengl/3.4.3/lwjgl-opengl-3.4.3.jar"
+        }
+      }
+    },
+    {
+      "name": "org.lwjgl:lwjgl-opengl:3.4.3:natives-windows",
+      "downloads": {
+        "artifact": {
+          "path": "org/lwjgl/lwjgl-opengl/3.4.3/lwjgl-opengl-3.4.3-natives-windows.jar",
+          "sha1": "8f46f873190aa1d89f0f59818afcf125bd88adde",
+          "size": 98282,
+          "url": "https://repo1.maven.org/maven2/org/lwjgl/lwjgl-opengl/3.4.3/lwjgl-opengl-3.4.3-natives-windows.jar"
+        }
+      }
+    },
+    {
+      "name": "org.lwjgl:lwjgl-openal:3.4.3",
+      "downloads": {
+        "artifact": {
+          "path": "org/lwjgl/lwjgl-openal/3.4.3/lwjgl-openal-3.4.3.jar",
+          "sha1": "32b52cda5af6937a4e4bd321bdb83082025cb332",
+          "size": 154573,
+          "url": "https://repo1.maven.org/maven2/org/lwjgl/lwjgl-openal/3.4.3/lwjgl-openal-3.4.3.jar"
+        }
+      }
+    },
+    {
+      "name": "org.lwjgl:lwjgl-openal:3.4.3:natives-windows",
+      "downloads": {
+        "artifact": {
+          "path": "org/lwjgl/lwjgl-openal/3.4.3/lwjgl-openal-3.4.3-natives-windows.jar",
+          "sha1": "097c14cc0c264d64e4200fc319d86f559f8a6931",
+          "size": 992735,
+          "url": "https://repo1.maven.org/maven2/org/lwjgl/lwjgl-openal/3.4.3/lwjgl-openal-3.4.3-natives-windows.jar"
+        }
+      }
+    },
+    {
+      "name": "org.lwjgl:lwjgl-stb:3.4.3",
+      "downloads": {
+        "artifact": {
+          "path": "org/lwjgl/lwjgl-stb/3.4.3/lwjgl-stb-3.4.3.jar",
+          "sha1": "cdce54785bd3758e44a81f345d6260774d921c78",
+          "size": 143041,
+          "url": "https://repo1.maven.org/maven2/org/lwjgl/lwjgl-stb/3.4.3/lwjgl-stb-3.4.3.jar"
+        }
+      }
+    },
+    {
+      "name": "org.lwjgl:lwjgl-stb:3.4.3:natives-windows",
+      "downloads": {
+        "artifact": {
+          "path": "org/lwjgl/lwjgl-stb/3.4.3/lwjgl-stb-3.4.3-natives-windows.jar",
+          "sha1": "0ada47b3ce6917bd113759f5caad20f2cca06d4c",
+          "size": 293076,
+          "url": "https://repo1.maven.org/maven2/org/lwjgl/lwjgl-stb/3.4.3/lwjgl-stb-3.4.3-natives-windows.jar"
+        }
+      }
+    },
+    {
+      "name": "org.joml:joml:1.10.9",
+      "downloads": {
+        "artifact": {
+          "path": "org/joml/joml/1.10.9/joml-1.10.9.jar",
+          "sha1": "438e036486bad66b189bff385dd07dea4f74a146",
+          "size": 814581,
+          "url": "https://repo1.maven.org/maven2/org/joml/joml/1.10.9/joml-1.10.9.jar"
+        }
+      }
+    },
+    {
+      "name": "com.google.guava:guava:33.8.0-jre",
+      "downloads": {
+        "artifact": {
+          "path": "com/google/guava/guava/33.8.0-jre/guava-33.8.0-jre.jar",
+          "sha1": "bb3b79346325315062192205fa6636dd5873151f",
+          "size": 3070217,
+          "url": "https://repo1.maven.org/maven2/com/google/guava/guava/33.8.0-jre/guava-33.8.0-jre.jar"
+        }
+      }
+    },
+    {
+      "name": "com.google.guava:failureaccess:1.0.3",
+      "downloads": {
+        "artifact": {
+          "path": "com/google/guava/failureaccess/1.0.3/failureaccess-1.0.3.jar",
+          "sha1": "aeaffd00d57023a2c947393ed251f0354f0985fc",
+          "size": 10763,
+          "url": "https://repo1.maven.org/maven2/com/google/guava/failureaccess/1.0.3/failureaccess-1.0.3.jar"
+        }
+      }
+    },
+    {
+      "name": "org.jspecify:jspecify:1.0.0",
+      "downloads": {
+        "artifact": {
+          "path": "org/jspecify/jspecify/1.0.0/jspecify-1.0.0.jar",
+          "sha1": "7425a601c1c7ec76645a78d22b8c6a627edee507",
+          "size": 3819,
+          "url": "https://repo1.maven.org/maven2/org/jspecify/jspecify/1.0.0/jspecify-1.0.0.jar"
+        }
+      }
+    },
+    {
+      "name": "org.apache.commons:commons-lang3:3.22.0",
+      "downloads": {
+        "artifact": {
+          "path": "org/apache/commons/commons-lang3/3.22.0/commons-lang3-3.22.0.jar",
+          "sha1": "fda38d1637719132fa12b5b96ea99958fc7150e7",
+          "size": 764703,
+          "url": "https://repo1.maven.org/maven2/org/apache/commons/commons-lang3/3.22.0/commons-lang3-3.22.0.jar"
+        }
+      }
+    },
+    {
+      "name": "commons-io:commons-io:2.22.0",
+      "downloads": {
+        "artifact": {
+          "path": "commons-io/commons-io/2.22.0/commons-io-2.22.0.jar",
+          "sha1": "5b1e18bc0ad651ed878029d83f88d9c8189fd51e",
+          "size": 609182,
+          "url": "https://repo1.maven.org/maven2/commons-io/commons-io/2.22.0/commons-io-2.22.0.jar"
+        }
+      }
+    },
+    {
+      "name": "com.google.code.gson:gson:2.15.0",
+      "downloads": {
+        "artifact": {
+          "path": "com/google/code/gson/gson/2.15.0/gson-2.15.0.jar",
+          "sha1": "3c8f3903bd90f774de74f126be756bbc1408abcb",
+          "size": 316396,
+          "url": "https://repo1.maven.org/maven2/com/google/code/gson/gson/2.15.0/gson-2.15.0.jar"
+        }
+      }
+    },
+    {
+      "name": "io.netty:netty-common:4.2.21.Final",
+      "downloads": {
+        "artifact": {
+          "path": "io/netty/netty-common/4.2.21.Final/netty-common-4.2.21.Final.jar",
+          "sha1": "d9dc7cbc8da4890f29a105608bdb27ed130a625e",
+          "size": 920316,
+          "url": "https://repo1.maven.org/maven2/io/netty/netty-common/4.2.21.Final/netty-common-4.2.21.Final.jar"
+        }
+      }
+    },
+    {
+      "name": "io.netty:netty-buffer:4.2.21.Final",
+      "downloads": {
+        "artifact": {
+          "path": "io/netty/netty-buffer/4.2.21.Final/netty-buffer-4.2.21.Final.jar",
+          "sha1": "3491a00b6cb425c494a9ac8a9eb9738a83a41941",
+          "size": 380551,
+          "url": "https://repo1.maven.org/maven2/io/netty/netty-buffer/4.2.21.Final/netty-buffer-4.2.21.Final.jar"
+        }
+      }
+    },
+    {
+      "name": "io.netty:netty-resolver:4.2.21.Final",
+      "downloads": {
+        "artifact": {
+          "path": "io/netty/netty-resolver/4.2.21.Final/netty-resolver-4.2.21.Final.jar",
+          "sha1": "7b459869db03a5ffe64fe64cfea15b69c76389de",
+          "size": 32976,
+          "url": "https://repo1.maven.org/maven2/io/netty/netty-resolver/4.2.21.Final/netty-resolver-4.2.21.Final.jar"
+        }
+      }
+    },
+    {
+      "name": "io.netty:netty-transport:4.2.21.Final",
+      "downloads": {
+        "artifact": {
+          "path": "io/netty/netty-transport/4.2.21.Final/netty-transport-4.2.21.Final.jar",
+          "sha1": "73ddaa300292d0997f1c302e3e68f15d397a44a3",
+          "size": 553332,
+          "url": "https://repo1.maven.org/maven2/io/netty/netty-transport/4.2.21.Final/netty-transport-4.2.21.Final.jar"
+        }
+      }
+    },
+    {
+      "name": "io.netty:netty-codec-base:4.2.21.Final",
+      "downloads": {
+        "artifact": {
+          "path": "io/netty/netty-codec-base/4.2.21.Final/netty-codec-base-4.2.21.Final.jar",
+          "sha1": "d02d3a4c6c7407a5d858dd7e6b3d8cf7cbe11f21",
+          "size": 156600,
+          "url": "https://repo1.maven.org/maven2/io/netty/netty-codec-base/4.2.21.Final/netty-codec-base-4.2.21.Final.jar"
+        }
+      }
+    },
+    {
+      "name": "io.netty:netty-handler:4.2.21.Final",
+      "downloads": {
+        "artifact": {
+          "path": "io/netty/netty-handler/4.2.21.Final/netty-handler-4.2.21.Final.jar",
+          "sha1": "597a578320fda718c7cd35c456e4668e8111620a",
+          "size": 604734,
+          "url": "https://repo1.maven.org/maven2/io/netty/netty-handler/4.2.21.Final/netty-handler-4.2.21.Final.jar"
+        }
+      }
+    },
+    {
+      "name": "io.netty:netty-transport-native-unix-common:4.2.21.Final",
+      "downloads": {
+        "artifact": {
+          "path": "io/netty/netty-transport-native-unix-common/4.2.21.Final/netty-transport-native-unix-common-4.2.21.Final.jar",
+          "sha1": "097a45d9579781e6f28572a50f3fde8e242703f4",
+          "size": 48867,
+          "url": "https://repo1.maven.org/maven2/io/netty/netty-transport-native-unix-common/4.2.21.Final/netty-transport-native-unix-common-4.2.21.Final.jar"
+        }
+      }
+    },
+    {
+      "name": "io.netty:netty-transport-classes-epoll:4.2.21.Final",
+      "downloads": {
+        "artifact": {
+          "path": "io/netty/netty-transport-classes-epoll/4.2.21.Final/netty-transport-classes-epoll-4.2.21.Final.jar",
+          "sha1": "5ea67de49982c7fe2558538a8896c9fd15e8a8a2",
+          "size": 159897,
+          "url": "https://repo1.maven.org/maven2/io/netty/netty-transport-classes-epoll/4.2.21.Final/netty-transport-classes-epoll-4.2.21.Final.jar"
+        }
+      }
+    },
+    {
+      "name": "org.apache.logging.log4j:log4j-api:2.26.1",
+      "downloads": {
+        "artifact": {
+          "path": "org/apache/logging/log4j/log4j-api/2.26.1/log4j-api-2.26.1.jar",
+          "sha1": "b9864ed8d0c01f65f3b0bf70f1447e5cc1b49c24",
+          "size": 351428,
+          "url": "https://repo1.maven.org/maven2/org/apache/logging/log4j/log4j-api/2.26.1/log4j-api-2.26.1.jar"
+        }
+      }
+    },
+    {
+      "name": "org.apache.logging.log4j:log4j-core:2.26.1",
+      "downloads": {
+        "artifact": {
+          "path": "org/apache/logging/log4j/log4j-core/2.26.1/log4j-core-2.26.1.jar",
+          "sha1": "1941359537713285d224714f63ca4e5cf004d575",
+          "size": 2015459,
+          "url": "https://repo1.maven.org/maven2/org/apache/logging/log4j/log4j-core/2.26.1/log4j-core-2.26.1.jar"
+        }
+      }
+    },
+    {
+      "name": "org.apache.logging.log4j:log4j-slf4j2-impl:2.26.1",
+      "downloads": {
+        "artifact": {
+          "path": "org/apache/logging/log4j/log4j-slf4j2-impl/2.26.1/log4j-slf4j2-impl-2.26.1.jar",
+          "sha1": "12d67a8f362bda35a1b1a5f0b5cd595c16b2d488",
+          "size": 30212,
+          "url": "https://repo1.maven.org/maven2/org/apache/logging/log4j/log4j-slf4j2-impl/2.26.1/log4j-slf4j2-impl-2.26.1.jar"
+        }
+      }
+    },
+    {
+      "name": "org.slf4j:slf4j-api:2.0.17",
+      "downloads": {
+        "artifact": {
+          "path": "org/slf4j/slf4j-api/2.0.17/slf4j-api-2.0.17.jar",
+          "sha1": "d9e58ac9c7779ba3bf8142aff6c830617a7fe60f",
+          "size": 69908,
+          "url": "https://repo1.maven.org/maven2/org/slf4j/slf4j-api/2.0.17/slf4j-api-2.0.17.jar"
+        }
+      }
+    },
+    {
+      "name": "net.sf.jopt-simple:jopt-simple:5.0.4",
+      "downloads": {
+        "artifact": {
+          "path": "net/sf/jopt-simple/jopt-simple/5.0.4/jopt-simple-5.0.4.jar",
+          "sha1": "4fdac2fbe92dfad86aa6e9301736f6b4342a3f5c",
+          "size": 78146,
+          "url": "https://repo1.maven.org/maven2/net/sf/jopt-simple/jopt-simple/5.0.4/jopt-simple-5.0.4.jar"
+        }
+      }
+    },
+    {
+      "name": "com.ibm.icu:icu4j:79.1",
+      "downloads": {
+        "artifact": {
+          "path": "com/ibm/icu/icu4j/79.1/icu4j-79.1.jar",
+          "sha1": "e9625cd26b59e7929978f649d0e7152a99a3de35",
+          "size": 15257985,
+          "url": "https://repo1.maven.org/maven2/com/ibm/icu/icu4j/79.1/icu4j-79.1.jar"
+        }
+      }
+    },
+    {
+      "name": "com.github.oshi:oshi-core:7.8.1",
+      "downloads": {
+        "artifact": {
+          "path": "com/github/oshi/oshi-core/7.8.1/oshi-core-7.8.1.jar",
+          "sha1": "26cd031eed88deca856db919f6fa3165eadcfd6a",
+          "size": 536947,
+          "url": "https://repo1.maven.org/maven2/com/github/oshi/oshi-core/7.8.1/oshi-core-7.8.1.jar"
+        }
+      }
+    },
+    {
+      "name": "com.github.oshi:oshi-common:7.8.1",
+      "downloads": {
+        "artifact": {
+          "path": "com/github/oshi/oshi-common/7.8.1/oshi-common-7.8.1.jar",
+          "sha1": "bca867acf2f0ee5ec5c75a910e17f314e28bbdf0",
+          "size": 1194500,
+          "url": "https://repo1.maven.org/maven2/com/github/oshi/oshi-common/7.8.1/oshi-common-7.8.1.jar"
+        }
+      }
+    },
+    {
+      "name": "net.java.dev.jna:jna:5.19.1",
+      "downloads": {
+        "artifact": {
+          "path": "net/java/dev/jna/jna/5.19.1/jna-5.19.1.jar",
+          "sha1": "ca303052cd617c1af2e2c8d344c98a706fb63143",
+          "size": 1950853,
+          "url": "https://repo1.maven.org/maven2/net/java/dev/jna/jna/5.19.1/jna-5.19.1.jar"
+        }
+      }
+    },
+    {
+      "name": "net.java.dev.jna:jna-platform:5.19.1",
+      "downloads": {
+        "artifact": {
+          "path": "net/java/dev/jna/jna-platform/5.19.1/jna-platform-5.19.1.jar",
+          "sha1": "d1e54d9231da5ca3fa730d52960deaa555475468",
+          "size": 1416385,
+          "url": "https://repo1.maven.org/maven2/net/java/dev/jna/jna-platform/5.19.1/jna-platform-5.19.1.jar"
+        }
+      }
+    },
+    {
+      "name": "com.mojang:authlib:10.0.77",
+      "downloads": {
+        "artifact": {
+          "path": "com/mojang/authlib/10.0.77/authlib-10.0.77.jar",
+          "sha1": "add8754cda96cf0cd840441632875648836f8a71",
+          "size": 152645,
+          "url": "https://libraries.minecraft.net/com/mojang/authlib/10.0.77/authlib-10.0.77.jar"
+        }
+      }
+    }
+  ],
+  "logging": {
+    "client": {
+      "argument": "-Dlog4j.configurationFile=${path}",
+      "file": {
+        "id": "client-1.7.xml",
+        "sha1": "50c9cc4af6d853d9fc137c84bcd153e2bd3a9a82",
+        "size": 966,
+        "url": "https://launcher.mojang.com/v1/objects/50c9cc4af6d853d9fc137c84bcd153e2bd3a9a82/client-1.7.xml"
+      },
+      "type": "log4j2-xml"
+    }
+  },
+  "mainClass": "net.minecraft.client.main.Main",
+  "minecraftArguments": "--username ${auth_player_name} --version ${version_name} --gameDir ${game_directory} --assetsDir ${assets_root} --assetIndex ${assets_index_name} --uuid ${auth_uuid} --accessToken ${auth_access_token} --userProperties ${user_properties} --userType ${user_type}",
+  "minimumLauncherVersion": 14,
+  "releaseTime": "2015-12-03T09:24:39+00:00",
+  "time": "2015-12-03T09:24:39+00:00",
+  "type": "release"
+}
