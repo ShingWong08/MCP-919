@@ -1,0 +1,52 @@
+package net.minecraft.entity.ai;
+
+import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.passive.EntityTameable;
+
+public class EntityAIOwnerHurtTarget extends EntityAITarget
+{
+    EntityTameable theEntityTameable;
+    EntityLivingBase theTarget;
+    private int timestamp;
+
+    public EntityAIOwnerHurtTarget(EntityTameable theEntityTameableIn)
+    {
+        super(theEntityTameableIn, false);
+        this.theEntityTameable = theEntityTameableIn;
+        this.setMutexBits(1);
+    }
+
+    @Override
+    public boolean shouldExecute()
+    {
+        if (!this.theEntityTameable.isTamed())
+        {
+            return false;
+        }
+
+        EntityLivingBase owner = this.theEntityTameable.getOwner();
+
+        if (owner == null)
+        {
+            return false;
+        }
+
+        this.theTarget = owner.getLastAttacker();
+        int lastAttackerTime = owner.getLastAttackerTime();
+        return lastAttackerTime != this.timestamp && this.isSuitableTarget(this.theTarget, false) && this.theEntityTameable.shouldAttackEntity(this.theTarget, owner);
+    }
+
+    @Override
+    public void startExecuting()
+    {
+        this.taskOwner.setAttackTarget(this.theTarget);
+        EntityLivingBase owner = this.theEntityTameable.getOwner();
+
+        if (owner != null)
+        {
+            this.timestamp = owner.getLastAttackerTime();
+        }
+
+        super.startExecuting();
+    }
+}

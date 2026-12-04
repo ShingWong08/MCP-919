@@ -1,0 +1,49 @@
+package net.minecraft.network.login.server;
+
+import com.mojang.authlib.GameProfile;
+import java.io.IOException;
+import java.util.UUID;
+import net.minecraft.network.Packet;
+import net.minecraft.network.PacketBuffer;
+import net.minecraft.network.login.INetHandlerLoginClient;
+
+public class S02PacketLoginSuccess implements Packet<INetHandlerLoginClient>
+{
+    private GameProfile profile;
+
+    public S02PacketLoginSuccess()
+    {
+    }
+
+    public S02PacketLoginSuccess(GameProfile profileIn)
+    {
+        this.profile = profileIn;
+    }
+
+    @Override
+    public void readPacketData(PacketBuffer buf) throws IOException
+    {
+        String string = buf.readStringFromBuffer(36);
+        String username = buf.readStringFromBuffer(16);
+        UUID uuid = UUID.fromString(string);
+        this.profile = new GameProfile(uuid, username);
+    }
+
+    @Override
+    public void writePacketData(PacketBuffer buf) throws IOException
+    {
+        UUID id = this.profile.id();
+        buf.writeString(id == null ? "" : id.toString());
+        buf.writeString(this.profile.name());
+    }
+
+    public void processPacket(INetHandlerLoginClient handler)
+    {
+        handler.handleLoginSuccess(this);
+    }
+
+    public GameProfile getProfile()
+    {
+        return this.profile;
+    }
+}

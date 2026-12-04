@@ -1,0 +1,59 @@
+package net.minecraft.client.renderer.tileentity;
+
+import net.minecraft.client.model.ModelSkeletonHead;
+import net.minecraft.client.renderer.GlStateManager;
+import net.minecraft.client.renderer.entity.Render;
+import net.minecraft.client.renderer.entity.RenderManager;
+import net.minecraft.entity.projectile.EntityWitherSkull;
+import net.minecraft.util.ResourceLocation;
+
+public class RenderWitherSkull extends Render<EntityWitherSkull>
+{
+    private static final ResourceLocation invulnerableWitherTextures = new ResourceLocation("textures/entity/wither/wither_invulnerable.png");
+    private static final ResourceLocation witherTextures = new ResourceLocation("textures/entity/wither/wither.png");
+    private final ModelSkeletonHead skeletonHeadModel = new ModelSkeletonHead();
+
+    public RenderWitherSkull(RenderManager renderManagerIn)
+    {
+        super(renderManagerIn);
+    }
+
+    private float getRenderYaw(float prevYaw, float currentYaw, float partialTicks)
+    {
+        float yawDifference = currentYaw - prevYaw;
+
+        while (yawDifference < -180.0F)
+        {
+            yawDifference += 360.0F;
+        }
+
+        while (yawDifference >= 180.0F)
+        {
+            yawDifference -= 360.0F;
+        }
+
+        return prevYaw + partialTicks * yawDifference;
+    }
+
+    public void doRender(EntityWitherSkull entity, double x, double y, double z, float entityYaw, float partialTicks)
+    {
+        GlStateManager.pushMatrix();
+        GlStateManager.disableCull();
+        float renderYaw = this.getRenderYaw(entity.prevRotationYaw, entity.rotationYaw, partialTicks);
+        float headPitch = entity.prevRotationPitch + (entity.rotationPitch - entity.prevRotationPitch) * partialTicks;
+        GlStateManager.translate((float)x, (float)y, (float)z);
+        float scale = 0.0625F;
+        GlStateManager.enableRescaleNormal();
+        GlStateManager.scale(-1.0F, -1.0F, 1.0F);
+        GlStateManager.enableAlpha();
+        this.bindEntityTexture(entity);
+        this.skeletonHeadModel.render(entity, 0.0F, 0.0F, 0.0F, renderYaw, headPitch, scale);
+        GlStateManager.popMatrix();
+        super.doRender(entity, x, y, z, entityYaw, partialTicks);
+    }
+
+    protected ResourceLocation getEntityTexture(EntityWitherSkull entity)
+    {
+        return entity.isInvulnerable() ? invulnerableWitherTextures : witherTextures;
+    }
+}
