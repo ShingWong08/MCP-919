@@ -6,12 +6,11 @@ from dataclasses import dataclass
 from functools import partial
 from pathlib import Path
 
+from mcp.console import detail, warn
 from mcp.errors import ToolFailed
 from mcp.settings import TEMP_DIR, TOOLS_DIR
 from mcp.sides import Side
 from mcp.tools.process import runTool
-
-log = logging.getLogger(__name__)
 
 # GNU patch under a name without "patch", which would make Windows ask for admin rights.
 PATCHER = TOOLS_DIR / "applydiff.exe"
@@ -48,10 +47,10 @@ def applyPatches(side: Side) -> None:
     for eachFailure in failures:
         if eachFailure is None:
             continue
-        log.warning("== [%s] Patch failed: %s ==", side.name, eachFailure.name)
+        warn(f"Patch did not apply cleanly: {eachFailure.name}", side.name)
         for eachLine in eachFailure.output.splitlines():
             if "saving rejects" in eachLine or "FAILED" in eachLine or "**" in eachLine:
-                log.warning(eachLine)
+                detail(eachLine, logging.WARNING)
 
 
 def applyPatch(

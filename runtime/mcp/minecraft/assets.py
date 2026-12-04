@@ -1,14 +1,16 @@
-"""The client's sounds and languages: the assets of its index, hard-linked if possible."""
+"""The client's sounds and languages: named asset files, hard-linked when possible."""
 
 import json
-import logging
 import os
 import shutil
 from pathlib import Path
 
+from mcp.console import warn
 from mcp.settings import JARS_DIR
 
-log = logging.getLogger(__name__)
+# Realms is removed; top-level icons/ duplicates minecraft/icons/; .icns is macOS-only.
+SKIPPED_PREFIXES = ("realms/", "icons/")
+SKIPPED_SUFFIXES = (".icns",)
 
 
 def copyAssets(
@@ -16,9 +18,10 @@ def copyAssets(
     indexName: str,
 ) -> None:
     """
-    Copy the assets of one asset index into jars/assets. Asset files are named by their
-    hash and never change, so each is hard-linked when possible instead of copied, and
-    files already there are skipped. A missing index only costs the game its sounds, so it
+    Populate jars/assets/objects using the meaningful resource paths from a launcher
+    asset index (e.g. minecraft/sounds/music/game/calm1.ogg). Each file is hard-linked
+    from the launcher's hashed object store when possible, skipping unused Realms and
+    duplicate/macOS icon entries. A missing index only costs the game its sounds, so it
     is a warning.
 
     Parameters:
@@ -29,27 +32,32 @@ def copyAssets(
 
     index = source / "assets" / "indexes" / f"{indexName}.json"
     if not index.is_file():
-        log.warning("!! Asset index %s not found in %s: the client will run without sounds "
-                    "and languages !!", indexName, source)
+        warn(f"Asset index {indexName} not found in {source}",
+             hint = "The client will run without sounds and languages")
         return
 
-    target = JARS_DIR / "assets"
-    (target / "indexes").mkdir(parents = True, exist_ok = True)
-    shutil.copy2(index, target / "indexes" / index.name)
-
+    sourceObjects = source / "assets" / "objects"
+    targetObjects = JARS_DIR / "assets" / "objects"
     missing = 0
-    for eachObject in json.loads(index.read_text(encoding = "utf-8"))["objects"].values():
-        relative = Path("objects", eachObject["hash"][:2], eachObject["hash"])
-        if (target / relative).is_file():
+
+    objects = json.loads(index.read_text(encoding = "utf-8"))["objects"]
+    for eachName, eachObject in objects.items():
+        if eachName.startswith(SKIPPED_PREFIXES) or eachName.endswith(SKIPPED_SUFFIXES):
             continue
-        if not (source / "assets" / relative).is_file():
+        destination = targetObjects / eachName
+        if destination.is_file():
+            continue
+        assetHash = eachObject["hash"]
+        sourceFile = sourceObjects / assetHash[:2] / assetHash
+        if not sourceFile.is_file():
             missing += 1
             continue
-        (target / relative).parent.mkdir(parents = True, exist_ok = True)
+        destination.parent.mkdir(parents = True, exist_ok = True)
         try:
-            os.link(source / "assets" / relative, target / relative)
+            os.link(sourceFile, destination)
         except OSError:
-            shutil.copy2(source / "assets" / relative, target / relative)
+            shutil.copy2(sourceFile, destination)
+
     if missing:
-        log.warning("!! %d assets of index %s are missing in %s !!", missing, indexName,
-                    source)
+        warn(f"{missing} assets of index {indexName} are missing in {source}",
+             hint = "Start Minecraft 1.8.9 once in the launcher so it downloads them")

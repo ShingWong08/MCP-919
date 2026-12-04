@@ -4,7 +4,6 @@ and compiled once, so later runs can tell which classes a mod changed.
 """
 
 import argparse
-import logging
 import time
 from concurrent.futures import Executor
 from functools import partial
@@ -14,11 +13,12 @@ from mcp import accessors, md5s
 from mcp.commands.recompile import updateMD5Side
 from mcp.commands.reformat import reformatFixes
 from mcp.commands.updatenames import renameSide
+from mcp.console import done, fail, heading, skip, step, warn
 from mcp.errors import ToolFailed
 from mcp.minecraft.install import installClient
 from mcp.minecraft.libraries import classpath, clientLibraries
 from mcp.settings import CONF_DIR, LIB_DIR, TEMP_DIR
-from mcp.sides import CLIENT, Side, forEachSide, selectedSides
+from mcp.sides import CLIENT, Side, forEachSide, joinNames, selectedSides
 from mcp.text import comments, passes
 from mcp.tools import (
     applydiff,
@@ -29,8 +29,6 @@ from mcp.tools import (
     specialsource,
     vineflower,
 )
-
-log = logging.getLogger(__name__)
 
 # The launcher class that startclient runs; it joins the client sources.
 START_JAVA = CONF_DIR / "patches" / "Start.java"
@@ -49,6 +47,7 @@ def decompile(options: argparse.Namespace) -> None:
         options.noComments = options.noReformat = True
         options.noRenamer = options.noRecompile = True
     sides = selectedSides(options)
+    heading(f"Decompile {joinNames(sides)}")
     jdk.findJdkBin()
     TEMP_DIR.mkdir(exist_ok = True)
     LIB_DIR.mkdir(exist_ok = True)
@@ -86,62 +85,63 @@ def decompileSide(
     """
 
     if not side.vanillaJar.is_file():
-        log.warning("!! Missing %s jar file %s. Aborting !!", side.name, side.vanillaJar)
+        warn(f"Skipped: no jar at {side.vanillaJar}", side.name,
+             hint = "-w copies the client from a .minecraft folder; the server jar has to "
+                    "be placed there by hand")
         return
     if side.isDecompiled():
-        log.warning("!! %s already decompiled. Run cleanup before decompiling again !!",
-                    side.name)
+        warn("Skipped: already decompiled", side.name,
+             hint = "Run cleanup first to decompile again")
         return
 
     startTime = time.perf_counter()
-    log.info("== Decompiling %s using Vineflower ==", side.name)
     md5s.checkJarMD5(side)
-    log.info("> [%s] Applying SpecialSource", side.name)
+    step("Renaming to SRG names (SpecialSource)", side.name)
     # Generics need the local variable tables, so -l only counts together with -g.
     keepGenerics = not options.killGenerics
     keepLvt = not options.killLvt or keepGenerics
     specialsource.remapToSrg(side, keepLvt = keepLvt, keepGenerics = keepGenerics)
-    log.info("> [%s] Applying MCInjector", side.name)
+    step("Adding exceptions and parameter names (MCInjector)", side.name)
     mcinjector.injectExceptions(side)
     accessors.writeAccessors(side.srgJar, side.accessors)
-    log.info("> [%s] Decompiling", side.name)
+    step("Decompiling (Vineflower)", side.name)
     decompiledDir = vineflower.decompileJar(side, libraries)
-    log.info("> [%s] Writing and fixing sources", side.name)
+    step("Writing the sources and fixing known problems", side.name)
     passes.extractSources(pool, decompiledDir, side.srcDir)
     if side is CLIENT:
         passes.writeSource(side.srcDir / START_JAVA.name, passes.readSource(START_JAVA))
-    log.info("> [%s] Applying patches", side.name)
+    step("Applying patches", side.name)
     applydiff.applyPatches(side)
 
     if options.noReformat:
-        log.info("> [%s] Cleaning comments", side.name)
+        step("Stripping comments", side.name)
         passes.fixSources(pool, side.srcDir, (comments.stripComments,))
     else:
-        log.info("> [%s] Cleaning comments and sources", side.name)
+        step("Stripping comments and tidying the code", side.name)
         passes.fixSources(pool, side.srcDir, (comments.stripComments, *reformatFixes(side)))
-        log.info("> [%s] Reformating sources", side.name)
+        step("Formatting with astyle", side.name)
         astyle.formatSources(side)
-    log.info("- [%s] Done in %.2f seconds", side.name, time.perf_counter() - startTime)
+    done(f"Sources written in {time.perf_counter() - startTime:.1f} s", side.name)
 
     if options.noRenamer:
-        log.warning("!! [%s] renaming disabled !!", side.name)
+        skip("Keeping SRG names (-n)", side.name)
     else:
         renameSide(side, pool, withJavadoc = not options.noComments)
         # After the CSV names: getCurrentItem() can then name a local currentItem.
-        log.info("> [%s] Renaming local variables", side.name)
+        step("Renaming local variables", side.name)
         try:
-            log.info("- [%s] %s", side.name, renamelocals.renameLocals(side, classpath(side)))
+            done(renamelocals.renameLocals(side, classpath(side)), side.name)
         except ToolFailed:
-            log.error("!! %s sources do not compile, correct source then run updatemd5 !!",
-                      side.name)
+            fail("The sources do not compile, so local variables cannot be renamed",
+                 side.name, hint = "Fix the errors below in src, then run updatemd5")
             raise
 
     if options.noRecompile:
-        log.info("!! [%s] recompile disabled !!", side.name)
+        skip("Not compiling (-r); run updatemd5 before reobfuscate", side.name)
         return
     try:
         updateMD5Side(side)
     except ToolFailed:
-        log.error("!! Initial %s recompile failed, correct source then run updatemd5 !!",
-                  side.name)
+        fail("The first compile failed", side.name,
+             hint = "Fix the errors below in src, then run updatemd5")
         raise

@@ -13,7 +13,7 @@ public class Start
      * --version only shows up in snooper data.
      */
     private static final String[] LAUNCHER_ARGS = {
-        "--version", "mcp", "--accessToken", "0", "--assetsDir", "assets", "--assetIndex", "1.8",
+        "--version", "mcp", "--accessToken", "0", "--assetsDir", "assets",
         "--userProperties", "{}"
     };
 

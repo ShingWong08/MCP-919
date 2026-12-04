@@ -1,13 +1,11 @@
 """The getchangedsrc command: the sources of the changed classes, copied into modsrc."""
 
 import argparse
-import logging
 import shutil
 
 from mcp import md5s
-from mcp.sides import Side, forEachSide, selectedSides
-
-log = logging.getLogger(__name__)
+from mcp.console import done, heading, step, warn
+from mcp.sides import Side, forEachSide, joinNames, selectedSides
 
 
 def getChangedSources(options: argparse.Namespace) -> None:
@@ -19,7 +17,9 @@ def getChangedSources(options: argparse.Namespace) -> None:
             - options (argparse.Namespace): Parsed options.
     """
 
-    forEachSide(selectedSides(options), getChangedSourcesSide)
+    sides = selectedSides(options)
+    heading(f"Get changed sources {joinNames(sides)}")
+    forEachSide(sides, getChangedSourcesSide)
 
 
 def getChangedSourcesSide(side: Side) -> None:
@@ -32,14 +32,15 @@ def getChangedSourcesSide(side: Side) -> None:
     """
 
     if not side.md5File.is_file():
-        log.warning("!! Can not find %s md5s !!", side.name)
+        warn("Skipped: no class checksums", side.name, hint = "Run decompile first")
         return
     if not side.hasSources():
-        log.warning("!! Can not find %s sources !!", side.name)
+        warn("Skipped: no sources", side.name, hint = "Run decompile first")
         return
 
-    log.info("> Getting changed %s source", side.name)
+    step("Looking for changed classes", side.name)
     md5s.writeMD5s(side.binDir, side.reobfMD5File)
+    copiedCount = 0
     for eachClass in md5s.findChangedClasses(side):
         source = side.srcDir / f"{eachClass}.java"
         if not source.is_file():
@@ -47,4 +48,5 @@ def getChangedSourcesSide(side: Side) -> None:
         target = side.modSrcDir / f"{eachClass}.java"
         target.parent.mkdir(parents = True, exist_ok = True)
         shutil.copyfile(source, target)
-        log.info("> Outputted %s to %s", eachClass.ljust(35), side.modSrcDir)
+        copiedCount += 1
+    done(f"Copied {copiedCount} sources to {side.modSrcDir}", side.name)

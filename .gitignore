@@ -1,8 +1,8 @@
 # MCP 產生的資料夾：包含 Minecraft 的代碼和檔案，不可公開
-/jars/
-/src/
 /bin/
-/temp/
+/jars
+/src
+/temp
 /logs/
 /reobf/
 /modsrc/

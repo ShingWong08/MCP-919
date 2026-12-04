@@ -3,7 +3,7 @@
 import argparse
 import logging
 
-from mcp.console import confirm
+from mcp.console import confirm, done, heading, step
 from mcp.files import removeTree
 from mcp.settings import (
     BIN_DIR,
@@ -18,18 +18,15 @@ from mcp.settings import (
     TEMP_DIR,
 )
 
-log = logging.getLogger(__name__)
-
 # What the game writes into jars while it runs; a plain cleanup keeps the Minecraft copy.
 GAME_FOLDERS = ("stats", "texturepacks", "texturepacks-mp-cache")
 WARNING = (
-    "The cleanup script will delete all folders created by MCP, including the\n"
-    "src folder which may contain changes you made to the code, along with any\n"
-    "saved worlds from the client or server."
+    "This deletes every folder MCP created, including src (with any changes you made "
+    "to the code) and the worlds saved by the client or server."
 )
 DISTCLEAN_WARNING = (
-    "\nWith --distclean it also deletes all of jars (the Minecraft copy, the server\n"
-    "jar and the worlds), lib, modsrc and Python's caches: only the files in git stay."
+    " --distclean also deletes all of jars (the Minecraft copy, the server jar and the "
+    "worlds), lib, modsrc and Python's caches, leaving only what is in git."
 )
 
 
@@ -44,8 +41,9 @@ def cleanup(options: argparse.Namespace) -> None:
             - options (argparse.Namespace): Parsed cleanup options.
     """
 
+    heading("Clean up")
     if not options.force:
-        confirm(WARNING + (DISTCLEAN_WARNING if options.distClean else ""), "clean up")
+        confirm(WARNING + (DISTCLEAN_WARNING if options.distClean else ""), "delete them")
 
     folders = [TEMP_DIR, SRC_DIR, BIN_DIR, REOBF_DIR]
     if options.distClean:
@@ -53,12 +51,12 @@ def cleanup(options: argparse.Namespace) -> None:
     else:
         folders += [JARS_DIR / eachName for eachName in GAME_FOLDERS]
     for eachFolder in folders:
-        log.info("> Cleaning %s", eachFolder.relative_to(ROOT).as_posix())
+        step(f"Removing {eachFolder.relative_to(ROOT).as_posix()}")
         removeTree(eachFolder)
     if not options.distClean:
         for eachFile in [JARS_DIR / "server.log", *JARS_DIR.glob("*.txt")]:
             eachFile.unlink(missing_ok = True)
 
-    log.info("> Cleaning logs")
+    done("Everything removed, logs included. Run decompile to start again")
     logging.shutdown()
     removeTree(LOGS_DIR)

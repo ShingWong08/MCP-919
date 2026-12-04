@@ -4,17 +4,14 @@ counts every class as unchanged afterwards.
 """
 
 import argparse
-import logging
 import time
 
 from mcp import md5s
-from mcp.console import confirm
+from mcp.console import confirm, done, heading, step, warn
 from mcp.minecraft.libraries import classpath
 from mcp.settings import TEMP_DIR
-from mcp.sides import Side, forEachSide, selectedSides
+from mcp.sides import Side, forEachSide, joinNames, selectedSides
 from mcp.tools import javac, jdk
-
-log = logging.getLogger(__name__)
 
 
 def recompile(options: argparse.Namespace) -> None:
@@ -27,7 +24,9 @@ def recompile(options: argparse.Namespace) -> None:
     """
 
     jdk.findJdkBin()
-    forEachSide(selectedSides(options), recompileSide)
+    sides = selectedSides(options)
+    heading(f"Recompile {joinNames(sides)}")
+    forEachSide(sides, recompileSide)
 
 
 def updateMD5s(options: argparse.Namespace) -> None:
@@ -40,16 +39,13 @@ def updateMD5s(options: argparse.Namespace) -> None:
     """
 
     sides = selectedSides(options)
+    heading(f"Reset changed classes {joinNames(sides)}")
     if not options.force and any(eachSide.md5File.is_file() for eachSide in sides):
         confirm(
-            "The updatemd5 script is unsupported and should only be run in special\n"
-            "cases, such as if there were compile errors in the last decompile which\n"
-            "have now been corrected. It will reset the changed status of all classes\n"
-            "for reobfuscation, and only classes modified afterwards will end up in\n"
-            "the reobf directory.\n"
-            "Only use this script if you absolutely know what you are doing, or when a\n"
-            "MCP team member asks you to do so.",
-            "update all classes",
+            "This script is unsupported. Use it only in special cases, such as after "
+            "fixing the compile errors of the last decompile. It resets which classes "
+            "count as changed: after it, only classes you modify end up in reobf.",
+            "reset the changed classes",
         )
 
     jdk.findJdkBin()
@@ -66,7 +62,7 @@ def updateMD5Side(side: Side) -> None:
     """
 
     if recompileSide(side):
-        log.info("> [%s] Generating md5s", side.name)
+        step("Recording class checksums", side.name)
         md5s.writeMD5s(side.binDir, side.md5File)
 
 
@@ -82,13 +78,13 @@ def recompileSide(side: Side) -> bool:
     """
 
     if not side.hasSources():
-        log.warning("!! Can not find %s sources, try decompiling !!", side.name)
+        warn("No sources found", side.name, hint = "Run decompile first")
         return False
 
     startTime = time.perf_counter()
-    log.info("== Recompiling %s ==", side.name)
+    step("Compiling with javac", side.name)
     TEMP_DIR.mkdir(exist_ok = True)
     javac.compileSources(side, classpath(side))
-    log.info("- [%s] Done in %.2f seconds", side.name, time.perf_counter() - startTime)
+    done(f"Compiled in {time.perf_counter() - startTime:.1f} s", side.name)
 
     return True

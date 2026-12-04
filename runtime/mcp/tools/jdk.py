@@ -46,7 +46,7 @@ def findJdkBin() -> Path:
             return eachHome / "bin"
         found.append(f"{eachHome} (Java {version[1]})")
 
-    raise McpError(f"MCP needs JDK {MIN_JDK} or newer; set JAVA_HOME to it. "
+    raise McpError(f"MCP needs JDK {MIN_JDK} or newer. Set JAVA_HOME to one. "
                    f"Found: {', '.join(found) or 'nothing'}")
 
 

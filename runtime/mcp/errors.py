@@ -22,5 +22,5 @@ class ToolFailed(McpError):
                 - output (str): Its stdout and stderr.
         """
 
-        super().__init__(f"{tool} failed with exit code {exitCode}")
+        super().__init__(f"{tool} exited with code {exitCode}")
         self.output = output

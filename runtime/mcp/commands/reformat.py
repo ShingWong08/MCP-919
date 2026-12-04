@@ -1,16 +1,14 @@
 """The reformat command: the cleanup fixes and astyle, run over the sources again."""
 
 import argparse
-import logging
 import time
 from concurrent.futures import Executor
 from functools import partial
 
-from mcp.sides import CLIENT, Side, forEachSide, selectedSides
+from mcp.console import done, heading, step, warn
+from mcp.sides import CLIENT, Side, forEachSide, joinNames, selectedSides
 from mcp.text import cleanup, opengl, passes
 from mcp.tools import astyle
-
-log = logging.getLogger(__name__)
 
 
 def reformat(options: argparse.Namespace) -> None:
@@ -22,8 +20,10 @@ def reformat(options: argparse.Namespace) -> None:
             - options (argparse.Namespace): Parsed options.
     """
 
+    sides = selectedSides(options)
+    heading(f"Reformat {joinNames(sides)}")
     with passes.makePool() as pool:
-        forEachSide(selectedSides(options), partial(reformatSide, pool = pool))
+        forEachSide(sides, partial(reformatSide, pool = pool))
 
 
 def reformatSide(
@@ -40,13 +40,14 @@ def reformatSide(
     """
 
     if not side.isDecompiled():
+        warn("Skipped: not decompiled", side.name, hint = "Run decompile first")
         return
 
     startTime = time.perf_counter()
-    log.info("== Reformating %s ==", side.name)
+    step("Tidying the code and formatting with astyle", side.name)
     passes.fixSources(pool, side.srcDir, reformatFixes(side))
     astyle.formatSources(side)
-    log.info("- [%s] Done in %.2f seconds", side.name, time.perf_counter() - startTime)
+    done(f"Reformatted in {time.perf_counter() - startTime:.1f} s", side.name)
 
 
 def reformatFixes(side: Side) -> tuple[passes.Fix, ...]:

@@ -23,7 +23,7 @@ obfuscated names.
   the rest. They are all in `runtime/bin`. Vineflower's output needs only 15 patches to compile, where MCP 9.19
   needed 88 for Fernflower.
 - **Runs on JDK 25.** MCP hands the decompiler the Java 8 API from the JDK's own `lib/ct.sym` and compiles with
-  `--release 8`, so the classes stay Java 8 (class version 52), like the game's.
+  `--release 25`, so the sources can use current Java and current libraries such as LWJGL 3.
 - **Fast.** Client and server are processed side by side and the text fixes run in parallel Python
   subinterpreters. A full decompile of both sides, first compile included, takes about 100–120 seconds on an
   Intel i5-9300H.
@@ -40,7 +40,7 @@ obfuscated names.
 | --- | --- |
 | Windows, PowerShell 5.1 or later | `mcp.ps1` is the entry point, and `applydiff.exe` and `astyle.exe` in `runtime/bin` are Windows builds. |
 | Python 3.14 or later | The text fixes run in `concurrent.futures.InterpreterPoolExecutor`, new in Python 3.14. Tested with 3.15.2. |
-| JDK 25 or later | Runs Vineflower, SpecialSource and MCInjector, and compiles with `--release 8`. It must be a full JDK with `javac` and `lib/ct.sym`. MCP uses `JAVA_HOME` first, then the `javac` on `PATH`. |
+| JDK 25 or later | Runs Vineflower, SpecialSource and MCInjector, and compiles with `--release 25`. It must be a full JDK with `javac` and `lib/ct.sym`. MCP uses `JAVA_HOME` first, then the `javac` on `PATH`. |
 | Your own copy of Minecraft 1.8.9 | The client jar, its `1.8.9.json` and its libraries, from a `.minecraft` folder. The server jar is optional. |
 
 JDK 27 works too, but Vineflower ran 20–50% slower on it in tests, so JDK 25 is the better choice.
@@ -160,7 +160,7 @@ also records every class's MD5, which `reobfuscate` and `getchangedsrc` later co
 
 ### recompile
 
-Compiles `src/` into `bin/` as Java 8 classes. Old classes in `bin/` are deleted first, and javac's output goes
+Compiles `src/` into `bin/` as Java 25 classes. Old classes in `bin/` are deleted first, and javac's output goes
 to `logs/client_compile.log` and `logs/server_compile.log`.
 
 ```powershell
@@ -339,7 +339,10 @@ takes about a minute to decompile.
 - **Run `cleanup` before decompiling again**: a side that is already decompiled is skipped.
 - **The sources look different from MCP 9.19's.** Vineflower writes code its own way, so tutorials based on MCP
   9.19 will not match line for line.
-- **Not yet verified**: whether `startclient` starts the game on JDK 25 (LWJGL 2).
+- **The classes are Java 25** (class version 69). What `reobfuscate` writes runs only on Java 25 or later, not on
+  the Java 8 that the official launcher uses for 1.8.9.
+- **Not yet verified**: whether an unchanged 1.8.9 client (LWJGL 2) starts on JDK 25. A client ported to LWJGL
+  3.4 and current libraries starts and plays a singleplayer world.
 
 ## Support
 

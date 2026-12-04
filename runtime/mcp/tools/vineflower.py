@@ -83,7 +83,7 @@ def writeJava8Api(apiJar: Path) -> None:
 
     ctSym = findJdkBin().parent / "lib" / "ct.sym"
     if not ctSym.is_file():
-        raise McpError(f"{ctSym} not found: Vineflower needs it for the Java 8 API")
+        raise McpError(f"{ctSym} was not found. Vineflower needs it for the Java 8 API.")
 
     with zipfile.ZipFile(ctSym) as releases, zipfile.ZipFile(apiJar, "w") as api:
         for eachName in releases.namelist():

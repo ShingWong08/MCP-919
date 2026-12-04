@@ -193,6 +193,20 @@ def selectedSides(options: argparse.Namespace) -> list[Side]:
     return wanted or [CLIENT, SERVER]
 
 
+def joinNames(sides: list[Side]) -> str:
+    """
+    The sides as words for a heading.
+
+    Parameters:
+        Mandatory:
+            - sides (list[Side]): The sides.
+    Returns:
+        str: e.g. "client + server".
+    """
+
+    return " + ".join(eachSide.name for eachSide in sides)
+
+
 def forEachSide(
     sides: list[Side],
     work: Callable[[Side], None],
@@ -222,4 +236,4 @@ def forEachSide(
         failed.append(eachSide.name)
 
     if failed:
-        raise McpError(f"{' and '.join(failed)} failed")
+        raise McpError(f"Failed: {' and '.join(failed)}. See the errors above.")

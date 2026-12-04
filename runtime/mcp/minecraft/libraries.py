@@ -47,8 +47,8 @@ def readLibraries(versionJson: Path) -> list[Library]:
         Mandatory:
             - versionJson (Path): e.g. jars/versions/1.8.9/1.8.9.json.
     Returns:
-        list[Library]: One per artifact name; a later entry for an artifact replaces an
-        earlier one.
+        list[Library]: One per (group, artifact, classifier); a later entry for the same
+        coordinates replaces an earlier one.
     """
 
     libraries = {}
@@ -59,12 +59,15 @@ def readLibraries(versionJson: Path) -> list[Library]:
             continue
         if natives is not None and NATIVES_OS not in natives:
             continue
-        group, artifact, version = eachLibrary["name"].split(":")[:3]
+        parts = eachLibrary["name"].split(":")
+        group, artifact, version = parts[:3]
         classifier = ""
-        if natives is not None:
+        if len(parts) >= 4:
+            classifier = "-" + parts[3]
+        elif natives is not None:
             classifier = "-" + natives[NATIVES_OS].replace("${arch}", ARCH)
         extract = eachLibrary.get("extract")
-        libraries[artifact] = Library(
+        libraries[(group, artifact, classifier)] = Library(
             name = eachLibrary["name"],
             path = Path("libraries", *group.split("."), artifact, version,
                         f"{artifact}-{version}{classifier}.jar"),
@@ -113,17 +116,17 @@ def clientLibraries() -> list[Path]:
     """
 
     if not CLIENT_JSON.is_file():
-        raise McpError(f"{CLIENT_JSON} not found: run decompile, which copies Minecraft "
-                       f"{MINECRAFT_VERSION} from the launcher")
+        raise McpError(f"{CLIENT_JSON} was not found. Run decompile first: it copies "
+                       f"Minecraft {MINECRAFT_VERSION} from the launcher.")
 
     libraries = [JARS_DIR / eachLibrary.path for eachLibrary in readLibraries(CLIENT_JSON)]
     missing = [eachPath for eachPath in libraries if not eachPath.is_file()]
     if not CLIENT_NATIVES_DIR.is_dir():
         missing.append(CLIENT_NATIVES_DIR)
     if missing:
-        raise McpError(f"Libraries check FAILED, missing {', '.join(map(str, missing))}: "
-                       f"run decompile without --nocopy, or copy .minecraft/libraries into "
-                       f"jars")
+        raise McpError(f"Missing libraries: {', '.join(map(str, missing))}. "
+                       f"Run decompile without --nocopy, or copy .minecraft/libraries into "
+                       f"jars.")
 
     return libraries
 

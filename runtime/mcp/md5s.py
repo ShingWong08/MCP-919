@@ -8,6 +8,7 @@ import logging
 from collections import defaultdict
 from pathlib import Path
 
+from mcp.console import step, warn
 from mcp.sides import Side
 
 log = logging.getLogger(__name__)
@@ -25,7 +26,9 @@ def checkJarMD5(side: Side) -> None:
     digest = hashlib.md5(side.vanillaJar.read_bytes(), usedforsecurity = False).hexdigest()
     log.debug("%s md5: %s", side.name, digest)
     if digest != side.jarMD5:
-        log.warning("!! [%s] Modified jar detected. Unpredictable results !!", side.name)
+        warn("This is not the official Minecraft 1.8.9 jar", side.name,
+             hint = "The mappings and patches were made for the official jar, so the "
+                    "sources may be wrong or fail to compile")
 
 
 def writeMD5s(
@@ -88,7 +91,7 @@ def findChangedClasses(
     for eachClass in targets:
         state = "Modified" if eachClass in before else "New"
         kind = "inner class" if "$" in eachClass else "class"
-        log.info("> %s %s found: %s", state, kind, eachClass)
+        step(f"{state} {kind}: {eachClass}", side.name)
 
     return list(targets)
 

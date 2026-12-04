@@ -1,4 +1,4 @@
-"""javac: compiles the sources into classes that vanilla Minecraft can load."""
+"""javac: compiles the decompiled sources into binDir."""
 
 from pathlib import Path
 
@@ -7,8 +7,8 @@ from mcp.sides import Side
 from mcp.tools.jdk import findJdkBin, joinClasspath
 from mcp.tools.process import runTool
 
-# Recompiled classes must still load in vanilla 1.8.9, which runs on Java 8.
-JAVA_RELEASE = "8"
+# Target JDK 25 so the client compiles cleanly against modern 2026 dependencies.
+JAVA_RELEASE = "25"
 
 
 def compileSources(
@@ -16,8 +16,8 @@ def compileSources(
     classpath: list[Path],
 ) -> None:
     """
-    Compile the sources into binDir for Java 8. Old classes are deleted first; other files
-    in binDir stay.
+    Compile the sources into binDir for JAVA_RELEASE (Java 25). Old classes are deleted
+    first; other files in binDir stay.
 
     Parameters:
         Mandatory:

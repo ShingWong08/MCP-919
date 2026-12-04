@@ -4,18 +4,16 @@ Minecraft uses and written into reobf, ready to ship.
 """
 
 import argparse
-import logging
 import time
 import zipfile
 from functools import partial
 
 from mcp import accessors, md5s, srg
+from mcp.console import done, heading, step, warn
 from mcp.files import removeTree
 from mcp.settings import JOINED_SRG, TEMP_DIR
-from mcp.sides import Side, forEachSide, selectedSides
+from mcp.sides import Side, forEachSide, joinNames, selectedSides
 from mcp.tools import jdk, specialsource
-
-log = logging.getLogger(__name__)
 
 # Classes the mapping leaves in this package go to the default package when reobfuscated.
 NULL_PACKAGE = "net/minecraft/src"
@@ -39,10 +37,12 @@ def reobfuscate(options: argparse.Namespace) -> None:
     """
 
     jdk.findJdkBin()
+    sides = selectedSides(options)
+    heading(f"Reobfuscate {joinNames(sides)}")
     TEMP_DIR.mkdir(exist_ok = True)
     work = partial(reobfuscateSide, includeUnchanged = options.includeUnchanged,
                    srgNames = options.srgNames)
-    forEachSide(selectedSides(options), work)
+    forEachSide(sides, work)
 
 
 def reobfuscateSide(
@@ -61,32 +61,31 @@ def reobfuscateSide(
     """
 
     if not side.md5File.is_file():
-        log.warning("!! Can not find %s md5s !!", side.name)
+        warn("Skipped: no class checksums", side.name, hint = "Run decompile first")
         return
     if not side.hasClasses():
-        log.warning("!! Can not find %s bins, try recompiling !!", side.name)
+        warn("Skipped: no compiled classes", side.name, hint = "Run recompile first")
         return
 
     startTime = time.perf_counter()
-    log.info("== Reobfuscating %s ==", side.name)
     removeTree(side.reobfDir)
     side.reobfDir.mkdir(parents = True)
-    log.info("> [%s] Generating md5s", side.name)
+    step("Recording class checksums", side.name)
     md5s.writeMD5s(side.binDir, side.reobfMD5File)
-    log.info("> [%s] Packing jar", side.name)
+    step("Packing the compiled classes", side.name)
     packRecompiled(side)
-    log.info("> [%s] Listing access$ methods", side.name)
+    step("Listing access$ methods", side.name)
     accessors.writeAccessors(side.recompJar, side.reobfAccessors)
-    log.info("> [%s] Creating reobf mapping", side.name)
+    step("Building the obfuscation mapping", side.name)
     srg.writeReobfSrg(side)
     if srgNames:
-        log.info("> [%s] Creating srg mapping", side.name)
+        step("Building the SRG mapping", side.name)
         srg.writeSrgNamesSrg(side)
-    log.info("> [%s] Reobfuscating jar", side.name)
+    step("Obfuscating the jar (SpecialSource)", side.name)
     specialsource.reobfuscateJar(side, srgNames)
-    log.info("> [%s] Extracting modified classes", side.name)
+    step("Extracting the changed classes", side.name)
     extractReobfClasses(side, includeUnchanged, srgNames)
-    log.info("- [%s] Done in %.2f seconds", side.name, time.perf_counter() - startTime)
+    done(f"Reobfuscated in {time.perf_counter() - startTime:.1f} s", side.name)
 
 
 def packRecompiled(side: Side) -> None:
@@ -137,7 +136,8 @@ def extractReobfClasses(
             try:
                 data = jar.read(entryName)
             except KeyError:
-                log.error("* File %s not found for %s", entryName, eachClass)
+                warn(f"{entryName} is missing from the obfuscated jar (needed for "
+                     f"{eachClass})", side.name)
                 continue
             fileName = entryName
             if entryName.upper().startswith(RESERVED_PREFIXES):
@@ -145,5 +145,4 @@ def extractReobfClasses(
             target = side.reobfDir / fileName
             target.parent.mkdir(parents = True, exist_ok = True)
             target.write_bytes(data)
-            log.info("> Outputted %s to %s as %s", eachClass.ljust(35), side.reobfDir,
-                     fileName)
+            step(f"{eachClass.ljust(35)} -> {fileName}", side.name)

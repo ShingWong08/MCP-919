@@ -59,9 +59,9 @@ def runTool(
             timeout = timeout,
         )
     except FileNotFoundError as error:
-        raise McpError(f"{tool} not found: {arguments[0]}") from error
+        raise McpError(f"Could not start {tool}: {arguments[0]} was not found.") from error
     except subprocess.TimeoutExpired as error:
-        raise McpError(f"{tool} did not finish within {timeout:.0f} seconds") from error
+        raise McpError(f"{tool} timed out after {timeout:.0f} seconds.") from error
 
     if logFile is not None:
         logFile.write_text(completed.stdout, encoding = "utf-8")

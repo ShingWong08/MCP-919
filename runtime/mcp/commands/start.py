@@ -4,6 +4,7 @@ import argparse
 import logging
 import subprocess
 
+from mcp.console import heading, step
 from mcp.errors import McpError
 from mcp.minecraft.libraries import classpath
 from mcp.settings import CLIENT_NATIVES_DIR, JARS_DIR, JVM_HEAP
@@ -28,11 +29,13 @@ def startClient(options: argparse.Namespace) -> None:
     """
 
     if not CLIENT.hasClasses():
-        raise McpError("Can not find client bins, try recompiling")
+        raise McpError("The client is not compiled yet. Run recompile first.")
 
+    heading("Start client")
     gameClasspath = [CLIENT.binDir, CLIENT.srcDir, *classpath(CLIENT)]
     runGame("Minecraft", [*GAME_FLAGS, "-cp", joinClasspath(gameClasspath),
-                          f"-Djava.library.path={CLIENT_NATIVES_DIR}", "Start"])
+                          f"-Djava.library.path={CLIENT_NATIVES_DIR}",
+                          f"-Dorg.lwjgl.librarypath={CLIENT_NATIVES_DIR}", "Start"])
 
 
 def startServer(options: argparse.Namespace) -> None:
@@ -47,8 +50,9 @@ def startServer(options: argparse.Namespace) -> None:
     """
 
     if not SERVER.hasClasses():
-        raise McpError("Can not find server bins, try recompiling")
+        raise McpError("The server is not compiled yet. Run recompile first.")
 
+    heading("Start server")
     gameClasspath = [SERVER.binDir, *classpath(SERVER)]
     runGame("Minecraft server", [*GAME_FLAGS, "-cp", joinClasspath(gameClasspath),
                                  "net.minecraft.server.MinecraftServer"])
@@ -71,6 +75,7 @@ def runGame(
     """
 
     command = [str(findJdkBin() / "java"), *JVM_HEAP, *arguments]
+    step(f"Starting {name}; its output follows")
     log.debug("run: %s", subprocess.list2cmdline(command))
     exitCode = subprocess.run(command, cwd = JARS_DIR).returncode
     if exitCode:

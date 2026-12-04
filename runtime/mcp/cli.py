@@ -4,7 +4,7 @@ names, and failures turned into a message and exit code 1.
 """
 
 import argparse
-import logging
+import json
 import sys
 from collections.abc import Callable
 from pathlib import Path
@@ -19,14 +19,16 @@ from mcp.commands import (
     start,
     updatenames,
 )
-from mcp.console import logFailure, setupLogging
+from mcp.console import fail, logFailure, setupLogging, title
 from mcp.errors import McpError
 from mcp.settings import MCP_VERSION, MINECRAFT_VERSION
 
-log = logging.getLogger(__name__)
-
 # How the help shows the command line: mcp.ps1 is the way in; runtime\main.py works too.
 PROG = r".\mcp.ps1"
+VERSION = f"MCP {MCP_VERSION} (Minecraft {MINECRAFT_VERSION})"
+# Hidden: prints the commands and their options as JSON. mcp.ps1 builds its menu from it,
+# so the menu always offers exactly what this parser accepts.
+DESCRIBE_OPTION = "--describe"
 DESCRIPTION = """\
 {version}: turns Minecraft 1.8.9 into Java sources you
 can change, compiles them, and writes the classes you changed back under
@@ -50,9 +52,14 @@ def main() -> None:
     Parse the command line, run the command, and turn failures into a message and exit 1.
     """
 
-    options = parseArguments()
+    parser = buildParser()
+    if sys.argv[1:] == [DESCRIBE_OPTION]:
+        print(json.dumps(describeCommands(parser)))
+        return
+
+    options = parser.parse_args()
     setupLogging()
-    log.info("== MCP %s (Minecraft %s) ==", MCP_VERSION, MINECRAFT_VERSION)
+    title(f"MCP {MCP_VERSION} for Minecraft {MINECRAFT_VERSION}")
 
     try:
         options.run(options)
@@ -60,28 +67,30 @@ def main() -> None:
         logFailure(error)
         sys.exit(1)
     except KeyboardInterrupt:
-        log.error("!! Interrupted !!")
+        fail("Stopped with Ctrl+C",
+             hint = "Files may be half written; if the next run fails, run cleanup first")
         sys.exit(130)
     except Exception:
-        log.exception("FATAL ERROR")
+        fail("MCP crashed: this is a bug in MCP, not in your code", hasTraceback = True,
+             hint = "Attach logs/mcperr.log when you report it")
         sys.exit(1)
 
 
-def parseArguments() -> argparse.Namespace:
+def buildParser() -> argparse.ArgumentParser:
     """
     Define the commands and their options.
 
     Returns:
-        argparse.Namespace: The options; options.run is the command's function.
+        argparse.ArgumentParser: The parser; after parse_args, options.run is the command's
+        function.
     """
 
-    version = f"MCP {MCP_VERSION} (Minecraft {MINECRAFT_VERSION})"
     parser = argparse.ArgumentParser(
         prog = PROG,
-        description = DESCRIPTION.format(version = version),
+        description = DESCRIPTION.format(version = VERSION),
         formatter_class = argparse.RawDescriptionHelpFormatter,
     )
-    parser.add_argument("--version", action = "version", version = version)
+    parser.add_argument("--version", action = "version", version = VERSION)
     commands = parser.add_subparsers(title = "commands", metavar = "<command>",
                                      required = True)
 
@@ -185,7 +194,51 @@ def parseArguments() -> argparse.Namespace:
     commandHelp = [eachCommand.format_help() for eachCommand in commands.choices.values()]
     parser.epilog = "\n".join(["command options:", "", *commandHelp]) + EXAMPLES
 
-    return parser.parse_args()
+    return parser
+
+
+def describeCommands(parser: argparse.ArgumentParser) -> dict:
+    """
+    The commands and their options as data, for the menu mcp.ps1 shows without a command.
+
+    Parameters:
+        Mandatory:
+            - parser (argparse.ArgumentParser): From buildParser.
+    Returns:
+        dict: {"version": ..., "commands": [{"name", "summary", "description", "options":
+        [{"flag", "names", "metavar", "help"}]}]}, in the order of the help. flag is what
+        to pass, e.g. "-w"; metavar is null for on/off options.
+    Example:
+        {"name": "cleanup", "options": [{"flag": "-f", "names": "-f, --force",
+        "metavar": null, "help": "do not ask first"}, ...], ...}
+    """
+
+    commands = next(eachAction for eachAction in parser._actions
+                    if isinstance(eachAction, argparse._SubParsersAction))
+    summaries = {eachChoice.dest: eachChoice.help for eachChoice in commands._choices_actions}
+
+    return {
+        "version": VERSION,
+        "commands": [
+            {
+                "name": name,
+                "summary": summaries[name],
+                "description": command.description,
+                "options": [
+                    {
+                        "flag": eachOption.option_strings[0],
+                        "names": ", ".join(eachOption.option_strings),
+                        "metavar": eachOption.metavar if eachOption.nargs != 0 else None,
+                        # argparse doubles % in help texts for its own formatting.
+                        "help": eachOption.help.replace("%%", "%"),
+                    }
+                    for eachOption in command._actions
+                    if eachOption.help != argparse.SUPPRESS
+                ],
+            }
+            for name, command in commands.choices.items()
+        ],
+    }
 
 
 def addCommand(

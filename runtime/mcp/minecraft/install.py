@@ -4,12 +4,12 @@ extracted natives and assets.
 """
 
 import json
-import logging
 import os
 import shutil
 import zipfile
 from pathlib import Path
 
+from mcp.console import step
 from mcp.errors import McpError
 from mcp.minecraft.assets import copyAssets
 from mcp.minecraft.libraries import Library, readLibraries
@@ -21,8 +21,6 @@ from mcp.settings import (
     MINECRAFT_VERSION,
 )
 from mcp.sides import CLIENT
-
-log = logging.getLogger(__name__)
 
 
 def installClient(workDir: Path | None) -> None:
@@ -46,10 +44,10 @@ def installClient(workDir: Path | None) -> None:
     source = workDir or Path(os.environ["APPDATA"]) / ".minecraft"
     sourceVersion = source / "versions" / MINECRAFT_VERSION
     if not (sourceVersion / CLIENT_JSON.name).is_file():
-        raise McpError(f"Minecraft {MINECRAFT_VERSION} not found in {source}: start it "
-                       f"once in the launcher, or pass -w with the .minecraft folder")
+        raise McpError(f"Minecraft {MINECRAFT_VERSION} was not found in {source}. Start it "
+                       f"once in the launcher, or pass -w with your .minecraft folder.")
 
-    log.info("> Copying Minecraft %s from %s", MINECRAFT_VERSION, source)
+    step(f"Copying Minecraft {MINECRAFT_VERSION} from {source}")
     if not (CLIENT.vanillaJar.is_file() and CLIENT_JSON.is_file()):
         CLIENT_VERSION_DIR.mkdir(parents = True, exist_ok = True)
         shutil.copy2(sourceVersion / CLIENT.vanillaJar.name, CLIENT.vanillaJar)
@@ -61,8 +59,8 @@ def installClient(workDir: Path | None) -> None:
         if target.is_file():
             continue
         if not (source / eachLibrary.path).is_file():
-            raise McpError(f"{eachLibrary.name} is missing from {source}: start Minecraft "
-                           f"{MINECRAFT_VERSION} once in the launcher so it downloads it")
+            raise McpError(f"{eachLibrary.name} is missing from {source}. Start Minecraft "
+                           f"{MINECRAFT_VERSION} once in the launcher so it downloads it.")
         target.parent.mkdir(parents = True, exist_ok = True)
         shutil.copy2(source / eachLibrary.path, target)
 
