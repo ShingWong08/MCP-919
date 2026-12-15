@@ -6,6 +6,8 @@ Minecraft Coder Pack 9.19, rewritten for Python 3.14+ and JDK 25. It decompiles 
 sources you can change, compiles them again, and turns the classes you changed back into Minecraft's
 obfuscated names.
 
+**English** · [繁體中文](README_zh_Hant.md)
+
 [![Minecraft 1.8.9](https://img.shields.io/badge/Minecraft%201.8.9-7BE0B0?style=for-the-badge)](#requirements)
 [![Python 3.14+](https://img.shields.io/badge/Python%203.14%2B-7CC4FF?style=for-the-badge)](#requirements)
 [![JDK 25+](https://img.shields.io/badge/JDK%2025%2B-FF8FC4?style=for-the-badge)](#requirements)
